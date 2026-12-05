@@ -1,15 +1,46 @@
 <!DOCTYPE html>
 
 <html data-theme="papel" lang="pt-BR">
-<head>
+<head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <!-- ===================================================================
        1) ANTI-FOUC — script BLOQUEANTE, PRIMEIRO no <head>, ANTES das fontes
-          e do learn.css. Le inema.prefs (global, cross-curso) e aplica
+          e do learn.css. Le arckhe.prefs (global, cross-curso) e aplica
           data-theme + color-scheme + --measure/--leading/--fontscale +
           data-font/--font-disp/--font-body ANTES do primeiro paint.
-          try/catch total => default papel no erro (preserva a marca INEMA).
+          try/catch total => default papel no erro (preserva a marca ARCKHÉ).
           (REL = "../.." — caminho ate a pasta com assets/.)
        =================================================================== -->
 <script>
@@ -20,7 +51,7 @@
       function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
       var p = clone(DEF);
       try {
-        var raw = localStorage.getItem('inema.prefs');
+        var raw = localStorage.getItem('arckhe.prefs');
         if (raw) {
           var parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object') {
@@ -76,8 +107,8 @@
   })();
   </script>
 <!-- 2) Identidade do curso + manifesto (courseId estavel + estrutura completa) -->
-<meta content="ai-filmaking-p1" name="inema-course"/>
-<script data-inema-manifest="" type="application/json">
+<meta content="ai-filmaking-p1" name="arckhe-course"/>
+<script data-arckhe-manifest="" type="application/json">
   {
     "course": "ai-filmaking-p1",
     "tracks": [
@@ -135,34 +166,34 @@
 <!-- 4) Folha de estilos da camada de aprendizagem v3 (caminho RELATIVO) -->
 <link href="../../assets/learn.css" rel="stylesheet"/>
 <link href="https://linnoff88-dev.github.io/arckhe-ai-filmaking-p1/curso/trilha3/modulo-3-4.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ai-filmaking-p1/en/curso/trilha3/modulo-3-4.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ai-filmaking-p1/es/curso/trilha3/modulo-3-4.html" hreflang="es" rel="alternate"/></head>
-<body><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-3-4.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="../../en/curso/trilha3/modulo-3-4.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha3/modulo-3-4.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<body><div class="arckhe-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-3-4.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#6C67BD">PT</a><a href="../../en/curso/trilha3/modulo-3-4.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha3/modulo-3-4.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
 <!-- SKIP LINK (primeiro focavel) -->
 <a class="skip" href="#reading">Pular para o conteudo</a>
 <!-- ===================== READER BAR — controles minimos ===================== -->
 <div class="reader-bar">
 <div class="reader-inner">
-<a class="wordmark" href="../../index.html">INEMA<span class="dot">.</span><span class="club">CLUB</span></a>
-<div class="reader-controls" data-inema-appearance="">
-<span class="rc-read"><span data-inema-meter="modulo:3-4"><span data-inema-meter-frac=""><strong>0</strong> de 5</span></span> lidas</span>
+<a class="wordmark" href="../../index.html">ARCKHÉ<span class="dot">.</span><span class="club">CLUB</span></a>
+<div class="reader-controls" data-arckhe-appearance="">
+<span class="rc-read"><span data-arckhe-meter="modulo:3-4"><span data-arckhe-meter-frac=""><strong>0</strong> de 5</span></span> lidas</span>
 <div aria-label="Tema de leitura" class="rc-group" role="group">
-<button aria-pressed="true" class="rc-btn" data-inema-set-theme="papel" type="button">Papel</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-theme="sepia" type="button">Sepia</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-theme="escuro" type="button">Escuro</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-theme="papel" type="button">Papel</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-theme="sepia" type="button">Sepia</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-theme="escuro" type="button">Escuro</button>
 </div>
 <div aria-label="Fonte de leitura" class="rc-group" role="group">
-<button aria-pressed="true" class="rc-btn" data-inema-set-font="serif" type="button">Serif</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-font="sans" type="button">Sans</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-font="hyperlegible" title="Atkinson Hyperlegible — legibilidade maxima" type="button">Aa↹</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-font="serif" type="button">Serif</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-font="sans" type="button">Sans</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-font="hyperlegible" title="Atkinson Hyperlegible — legibilidade maxima" type="button">Aa↹</button>
 </div>
 <div aria-label="Tamanho do texto" class="rc-group" role="group">
-<button aria-pressed="true" class="rc-btn" data-inema-set-fontscale="100" type="button">A</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-fontscale="112" type="button">A+</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-fontscale="125" type="button">A++</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-fontscale="100" type="button">A</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-fontscale="112" type="button">A+</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-fontscale="125" type="button">A++</button>
 </div>
 <div aria-label="Largura da linha" class="rc-group" role="group">
-<button aria-pressed="false" class="rc-btn" data-inema-set-linewidth="62" type="button">Estreito</button>
-<button aria-pressed="true" class="rc-btn" data-inema-set-linewidth="66" type="button">Medio</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-linewidth="70" type="button">Largo</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-linewidth="62" type="button">Estreito</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-linewidth="66" type="button">Medio</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-linewidth="70" type="button">Largo</button>
 </div>
 </div>
 </div>
@@ -176,10 +207,10 @@
 <span class="sep">·</span>
 <span>Modulo <b>3.4</b> / 5</span>
 <span class="sep">·</span>
-<span data-inema-section-counter="">Secao 1 de 5</span>
+<span data-arckhe-section-counter="">Secao 1 de 5</span>
 <span class="sep">·</span>
-<button data-inema-journey-open="" type="button">
-        Minha jornada <span class="inema-journey-badge" data-count="0" data-inema-journey-badge="">0</span>
+<button data-arckhe-journey-open="" type="button">
+        Minha jornada <span class="arckhe-journey-badge" data-count="0" data-arckhe-journey-badge="">0</span>
 </button>
 </nav>
 </header>
@@ -210,7 +241,7 @@
 </ul>
 </section>
 <!-- SUMARIO -->
-<nav aria-label="Sumario do modulo" class="toc" data-inema-toc="">
+<nav aria-label="Sumario do modulo" class="toc" data-arckhe-toc="">
 <p class="toc-head">Sumario — cinco movimentos</p>
 <ol>
 <li class="current"><span class="dot-now"></span><span class="n">1</span>
@@ -222,13 +253,13 @@
 </ol>
 </nav>
 <!-- ============================= SECAO 1 ============================= -->
-<section data-inema-module="3-4" data-inema-topic="modulo-3-4#topico-1" data-inema-track="3" id="topico-1">
+<section data-arckhe-module="3-4" data-arckhe-topic="modulo-3-4#topico-1" data-arckhe-track="3" id="topico-1">
 <div class="section-mark">
 <span class="where">Secao 1 de 5</span><span>·</span><span>O principio</span>
 </div>
 <h2 class="head"><span class="num">1.</span>Dolly, zoom, dolly zoom: o principio</h2>
 <div class="prose">
-<p class="lede dropcap" data-inema-block="m3-4-t1-p1">Tres movimentos parecem semelhantes na tela e
+<p class="lede dropcap" data-arckhe-block="m3-4-t1-p1">Tres movimentos parecem semelhantes na tela e
               fazem coisas opostas na percepcao. O <strong>dolly</strong> e a camera <em>movendo-se fisicamente</em>
               pelo espaco — isso introduz parallax, profundidade e uma forte sensacao de realismo. O
               <strong>zoom</strong> e a <em>lente</em> mudando de distancia focal sem que a camera ande — o
@@ -236,7 +267,7 @@
               efeito combinado em que movimento de camera e zoom se <em>opoem</em>: o fundo parece dilatar ou
               colapsar enquanto o sujeito fica do mesmo tamanho, criando distorcao espacial — usada para
               tensao e inquietacao psicologica.<span class="sidenote-ref">1</span></p>
-<p data-inema-block="m3-4-t1-p2">Dai a regra de ouro da aula, que vale palavra por palavra: use
+<p data-arckhe-block="m3-4-t1-p2">Dai a regra de ouro da aula, que vale palavra por palavra: use
               <strong>dolly</strong> para criar imersao e profundidade cinematografica; use <strong>zoom</strong>
               para um enquadramento observacional, estilo documentario; use <strong>dolly zoom</strong> para
               introduzir desorientacao e tensao emocional. Nao sao tres formas de fazer a mesma coisa — sao
@@ -246,7 +277,7 @@
 </div>
 <!-- prompt pronto: dolly vs zoom vs dolly-zoom -->
 <div class="prose">
-<p data-inema-block="m3-4-t1-p3">Tres prompts de camera para o Kling, lado a lado — a mesma cena,
+<p data-arckhe-block="m3-4-t1-p3">Tres prompts de camera para o Kling, lado a lado — a mesma cena,
               tres intencoes distintas:</p>
 <div class="codeblock"><span class="c"># Kling — dolly vs zoom vs dolly zoom (mesma cena, intencoes opostas)</span>
 <span class="c"># A) immersion + depth</span>
@@ -309,20 +340,20 @@ background warps and stretches; subject stays the same size; vertigo, psychologi
 </div>
 </section>
 <!-- ============================= SECAO 2 ============================= -->
-<section data-inema-module="3-4" data-inema-topic="modulo-3-4#topico-2" data-inema-track="3" id="topico-2">
+<section data-arckhe-module="3-4" data-arckhe-topic="modulo-3-4#topico-2" data-arckhe-track="3" id="topico-2">
 <div class="section-mark">
 <span class="where">Secao 2 de 5</span><span>·</span><span>Emocao</span>
 </div>
 <h2 class="head"><span class="num">2.</span>A camera molda a emocao</h2>
 <div class="prose">
-<p class="lede" data-inema-block="m3-4-t2-p1">O movimento de camera nao e neutro — ele
+<p class="lede" data-arckhe-block="m3-4-t2-p1">O movimento de camera nao e neutro — ele
               <em>molda a percepcao emocional</em> da cena, mesmo quando o espectador nao percebe. A aula mapeia
               quatro associacoes fundamentais: <strong>intimidade</strong> nasce do <em>dolly in</em> (a camera se
               aproxima, o mundo encolhe ao redor do rosto); <strong>isolamento</strong> nasce do <em>dolly out</em>
               (a camera recua, o personagem fica pequeno diante do espaco); <strong>tensao</strong> nasce do
               <em>dutch angle</em> ou do <em>dolly zoom</em> (o equilibrio se quebra); <strong>escala</strong> nasce
               dos <em>planos de grua</em> e do movimento espacial amplo (o mundo se revela grande).<span class="sidenote-ref">2</span></p>
-<p data-inema-block="m3-4-t2-p2">Repare que cada associacao tem uma <em>logica fisica</em> por tras.
+<p data-arckhe-block="m3-4-t2-p2">Repare que cada associacao tem uma <em>logica fisica</em> por tras.
               Aproximar-se de um rosto e, na vida real, um gesto de intimidade — a camera empresta esse
               significado. Recuar e abandonar, deixar so — o dolly out carrega essa solidao. Inclinar o
               horizonte e o sinal de que algo esta errado, fora do prumo. Subir e ganhar perspectiva, ver o todo.
@@ -332,7 +363,7 @@ background warps and stretches; subject stays the same size; vertigo, psychologi
 </div>
 <!-- prompt pronto: emoção via movimento -->
 <div class="prose">
-<p data-inema-block="m3-4-t2-p3">Quatro prompts curtos para o Kling, cada um escolhendo o movimento
+<p data-arckhe-block="m3-4-t2-p3">Quatro prompts curtos para o Kling, cada um escolhendo o movimento
               pela emocao que ele carrega — prontos para adaptar:</p>
 <div class="codeblock"><span class="c"># Kling — o movimento escolhido pela emocao</span>
 <span class="k">Intimacy</span> → slow dolly-in on the character's face, the room softening around them.
@@ -387,19 +418,19 @@ background warps and stretches; subject stays the same size; vertigo, psychologi
 </details>
 </section>
 <!-- ============================= SECAO 3 ============================= -->
-<section data-inema-module="3-4" data-inema-topic="modulo-3-4#topico-3" data-inema-track="3" id="topico-3">
+<section data-arckhe-module="3-4" data-arckhe-topic="modulo-3-4#topico-3" data-arckhe-track="3" id="topico-3">
 <div class="section-mark">
 <span class="where">Secao 3 de 5</span><span>·</span><span>O catalogo</span>
 </div>
 <h2 class="head"><span class="num">3.</span>O catalogo de movimentos</h2>
 <div class="prose">
-<p class="lede" data-inema-block="m3-4-t3-p1">A aula percorre mais de <strong>vinte e cinco
+<p class="lede" data-arckhe-block="m3-4-t3-p1">A aula percorre mais de <strong>vinte e cinco
               movimentos</strong> — dolly, truck, pan, tilt, crane, orbita e por ai vai — mas o que
               importa nao e decora-los, e ter um <em>guia de referencia pratico</em> que liga cada intencao ao
               movimento certo. A fonte organiza exatamente assim: nao “o que e um arc shot”, mas
               “quando eu quero X, qual movimento usar”. Esse e o jeito de um diretor pensar —
               da necessidade dramatica para a ferramenta de camera, nunca o contrario.<span class="sidenote-ref">3</span></p>
-<p data-inema-block="m3-4-t3-p2">Vale ler o guia como um dicionario de intencoes. Para
+<p data-arckhe-block="m3-4-t3-p2">Vale ler o guia como um dicionario de intencoes. Para
               <em>proximidade emocional</em>, dolly in. Para <em>enfatizar escala ou solidao</em>, dolly out. Para
               <em>revelar verticalmente</em> (de baixo para cima), tilt up. Para <em>conectar elementos
               visuais</em>, rack focus. Para um <em>toque premium</em>, arc shot. Para <em>realismo ou energia de
@@ -410,7 +441,7 @@ background warps and stretches; subject stays the same size; vertigo, psychologi
 </div>
 <!-- prompt pronto: guia de referência prático -->
 <div class="prose">
-<p data-inema-block="m3-4-t3-p3">O guia de referencia inteiro como cartao de prompt para o Kling
+<p data-arckhe-block="m3-4-t3-p3">O guia de referencia inteiro como cartao de prompt para o Kling
               — escolha a linha pela intencao e cole o movimento na sua cena:</p>
 <div class="codeblock"><span class="c"># Kling — guia de referencia: intencao -&gt; movimento de camera</span>
 <span class="k">emotional proximity</span>      → dolly in
@@ -460,27 +491,27 @@ background warps and stretches; subject stays the same size; vertigo, psychologi
 </svg>
 </figure>
 <div class="prose">
-<p data-inema-block="m3-4-t3-p3b">Uma advertencia herdada das trilhas anteriores: o catalogo e uma
+<p data-arckhe-block="m3-4-t3-p3b">Uma advertencia herdada das trilhas anteriores: o catalogo e uma
               despensa, nao uma receita. <strong>Um plano = uma intencao.</strong> Empilhar movimentos —
               orbita + dolly + pan + whip ao mesmo tempo — gera video instavel e confuso, o oposto do
               cinema. Escolha o <em>um</em> movimento que serve ao que a cena precisa sentir, e deixe-o respirar.</p>
 </div>
 </section>
 <!-- ============================= SECAO 4 ============================= -->
-<section data-inema-module="3-4" data-inema-topic="modulo-3-4#topico-4" data-inema-track="3" id="topico-4">
+<section data-arckhe-module="3-4" data-arckhe-topic="modulo-3-4#topico-4" data-arckhe-track="3" id="topico-4">
 <div class="section-mark">
 <span class="where">Secao 4 de 5</span><span>·</span><span>Parallax</span>
 </div>
 <h2 class="head"><span class="num">4.</span>Parallax: camera x lente</h2>
 <div class="prose">
-<p class="lede" data-inema-block="m3-4-t4-p1">A distincao mais importante da aula, e a que mais
+<p class="lede" data-arckhe-block="m3-4-t4-p1">A distincao mais importante da aula, e a que mais
               transforma um resultado, e entre <strong>movimento de camera</strong> e <strong>movimento de
               lente</strong>. Quando a camera se move pelo espaco, ela gera <em>parallax</em>: os objetos do
               primeiro plano deslizam mais rapido que os do fundo, exatamente como acontece quando voce mexe a
               cabeca. E essa separacao entre as camadas — primeiro plano, sujeito, fundo — que cria a
               ilusao de profundidade. A lente, por si so, nao faz isso: ela so amplia ou comprime o que ja esta
               la.<span class="sidenote-ref">4</span></p>
-<p data-inema-block="m3-4-t4-p2">E por isso que o parallax e o ingrediente secreto do
+<p data-arckhe-block="m3-4-t4-p2">E por isso que o parallax e o ingrediente secreto do
               “look high-end” em video de IA. Um clipe com parallax real parece tridimensional, vivo,
               filmado com uma camera de verdade; um clipe sem parallax — so com zoom — parece uma
               imagem chapada sendo ampliada. Quando voce escreve o prompt, vale ser explicito: peca movimento de
@@ -489,7 +520,7 @@ background warps and stretches; subject stays the same size; vertigo, psychologi
 </div>
 <!-- prompt pronto: parallax explícito -->
 <div class="prose">
-<p data-inema-block="m3-4-t4-p3">Um prompt que pede parallax de forma explicita, separando as tres
+<p data-arckhe-block="m3-4-t4-p3">Um prompt que pede parallax de forma explicita, separando as tres
               camadas — pronto para o Kling:</p>
 <div class="codeblock"><span class="c"># Kling — parallax explicito (separe primeiro plano, sujeito e fundo)</span>
 <span class="k">Camera:</span> a real dolly move that travels laterally through the space (camera move,
@@ -538,25 +569,25 @@ NOT a lens zoom).
 </div>
 </section>
 <!-- ============================= SECAO 5 ============================= -->
-<section data-inema-module="3-4" data-inema-topic="modulo-3-4#topico-5" data-inema-track="3" id="topico-5">
+<section data-arckhe-module="3-4" data-arckhe-topic="modulo-3-4#topico-5" data-arckhe-track="3" id="topico-5">
 <div class="section-mark">
 <span class="where">Secao 5 de 5</span><span>·</span><span>Intencao</span>
 </div>
 <h2 class="head"><span class="num">5.</span>Intencionalidade: o porque do movimento</h2>
 <div class="prose">
-<p class="lede" data-inema-block="m3-4-t5-p1">A aula fecha onde toda boa direcao fecha: na
+<p class="lede" data-arckhe-block="m3-4-t5-p1">A aula fecha onde toda boa direcao fecha: na
               <strong>intencionalidade</strong>. O objetivo nao e saber <em>o que</em> usar, e saber <em>quando</em>
               e <em>por que</em> usar. Cada movimento de camera deve poder ser justificado — nao porque
               “fica bonito”, mas porque serve a um proposito emocional ou cinematografico especifico.
               Um arc shot sem razao e so um arc shot; um arc shot que revela a solidao do personagem ao circular em
               torno dele e direcao.</p>
-<p data-inema-block="m3-4-t5-p2">A tarefa da fonte traduz isso em pratica: criar tres videos curtos
+<p data-arckhe-block="m3-4-t5-p2">A tarefa da fonte traduz isso em pratica: criar tres videos curtos
               com movimentos de camera diferentes, e para cada um (1) escolher um movimento especifico, (2)
               escrever um prompt preciso e (3) <em>explicar o raciocinio</em> — por que este movimento? que
               proposito emocional ou cinematografico ele serve? O foco e a intencao, nao a aparencia. Esse exercicio
               e o antidoto contra o erro mais comum: mover a camera por mover, acumulando movimento sem significado.</p>
 <h3 class="sub">Da camera-efeito a camera-significado</h3>
-<p data-inema-block="m3-4-t5-p3">Guarde o modulo em uma frase: <em>a camera nao mostra a cena —
+<p data-arckhe-block="m3-4-t5-p3">Guarde o modulo em uma frase: <em>a camera nao mostra a cena —
               ela diz como senti-la, e cada movimento e uma escolha que precisa de razao.</em> Dolly para imersao,
               zoom para observacao, dolly zoom para tensao; aproximar para intimidade, afastar para isolamento,
               inclinar para inquietacao, elevar para escala; e parallax como a marca de que a camera de fato se
@@ -632,28 +663,28 @@ NOT a lens zoom).
 <section aria-label="Minha jornada — progresso consolidado" class="journey">
 <div class="journey-top">
 <h2><span class="ico">❧</span> Minha jornada</h2>
-<button class="journey-cta" data-inema-journey-open="" type="button">Abrir caderno →</button>
+<button class="journey-cta" data-arckhe-journey-open="" type="button">Abrir caderno →</button>
 </div>
 <div class="journey-body">
 <div class="jstat">
 <div class="k">Neste modulo</div>
-<div class="v" data-inema-meter="modulo:3-4">
-<span data-inema-meter-frac=""><strong>0</strong> de 5</span> <span class="nm">secoes lidas</span>
-<div class="progress-line"><span class="progress-line__fill" data-inema-meter-fill=""></span></div>
+<div class="v" data-arckhe-meter="modulo:3-4">
+<span data-arckhe-meter-frac=""><strong>0</strong> de 5</span> <span class="nm">secoes lidas</span>
+<div class="progress-line"><span class="progress-line__fill" data-arckhe-meter-fill=""></span></div>
 </div>
 </div>
 <div class="jstat">
 <div class="k">Na trilha 3</div>
-<div class="v" data-inema-meter="trilha:3">
-<span data-inema-meter-frac=""><strong>0</strong> de 24</span> <span class="nm">topicos</span>
-<div class="progress-line"><span class="progress-line__fill" data-inema-meter-fill=""></span></div>
+<div class="v" data-arckhe-meter="trilha:3">
+<span data-arckhe-meter-frac=""><strong>0</strong> de 24</span> <span class="nm">topicos</span>
+<div class="progress-line"><span class="progress-line__fill" data-arckhe-meter-fill=""></span></div>
 </div>
 </div>
 <div class="jstat">
 <div class="k">No curso</div>
-<div class="v" data-inema-meter="curso">
-<span data-inema-meter-frac=""><strong>0</strong> de 138</span> <span class="nm">percorrido</span>
-<div class="progress-line"><span class="progress-line__fill" data-inema-meter-fill=""></span></div>
+<div class="v" data-arckhe-meter="curso">
+<span data-arckhe-meter-frac=""><strong>0</strong> de 138</span> <span class="nm">percorrido</span>
+<div class="progress-line"><span class="progress-line__fill" data-arckhe-meter-fill=""></span></div>
 </div>
 </div>
 </div>
@@ -670,7 +701,7 @@ NOT a lens zoom).
 <!-- ============================= TRILHO DE MARGEM ============================= -->
 <aside aria-label="Margem: notas de autor, definicoes e seu painel de aprendizado" class="margin-rail">
 <!-- ---- SECAO 1 ---- -->
-<aside data-inema-rail="modulo-3-4#topico-1"></aside>
+<aside data-arckhe-rail="modulo-3-4#topico-1"></aside>
 <aside class="sidenote" data-kind="definicao">
 <div class="tag">Definicao</div>
 <b>Dolly.</b> A camera movendo-se fisicamente pelo espaco — introduz parallax, profundidade e
@@ -687,7 +718,7 @@ NOT a lens zoom).
           para imersao, zoom para observacao, dolly zoom para desorientacao.
         </aside>
 <!-- ---- SECAO 2 ---- -->
-<aside data-inema-rail="modulo-3-4#topico-2"></aside>
+<aside data-arckhe-rail="modulo-3-4#topico-2"></aside>
 <aside class="sidenote" data-kind="definicao">
 <div class="tag">Definicao</div>
 <b>Camera como emocao.</b> Aproximar = intimidade; afastar = isolamento; inclinar = tensao; elevar =
@@ -699,7 +730,7 @@ NOT a lens zoom).
           movimento muda — profundidade, movimento relativo, comportamento do fundo.
         </aside>
 <!-- ---- SECAO 3 ---- -->
-<aside data-inema-rail="modulo-3-4#topico-3"></aside>
+<aside data-arckhe-rail="modulo-3-4#topico-3"></aside>
 <aside class="sidenote" data-kind="definicao">
 <div class="tag">Definicao</div>
 <b>Guia de referencia.</b> Um dicionario de intencoes → movimentos: proximidade=dolly in,
@@ -711,7 +742,7 @@ NOT a lens zoom).
           tempo gera video instavel — o oposto do cinema.
         </aside>
 <!-- ---- SECAO 4 ---- -->
-<aside data-inema-rail="modulo-3-4#topico-4"></aside>
+<aside data-arckhe-rail="modulo-3-4#topico-4"></aside>
 <aside class="sidenote" data-kind="definicao">
 <div class="tag">Definicao</div>
 <b>Parallax.</b> O primeiro plano deslizando mais rapido que o fundo quando a camera se move. E a
@@ -723,7 +754,7 @@ NOT a lens zoom).
           “look high-end”, peca movimento de camera <i>atraves</i> do espaco, com o 1º plano deslizando.
         </aside>
 <!-- ---- SECAO 5 ---- -->
-<aside data-inema-rail="modulo-3-4#topico-5"></aside>
+<aside data-arckhe-rail="modulo-3-4#topico-5"></aside>
 <aside class="sidenote" data-kind="definicao">
 <div class="tag">Definicao</div>
 <b>Intencionalidade.</b> Cada movimento deve poder ser justificado — nao “fica bonito”,
@@ -739,7 +770,7 @@ NOT a lens zoom).
 </main>
 <!-- COLOFAO -->
 <footer class="colophon">
-<span>ARCKHÉ · Caderno do aluno</span>
+<span>Arckhé · Caderno do aluno</span>
 <span class="pg">Modulo 3.4 — folio xii</span>
 <span>Composto em Spectral &amp; Source Serif 4</span>
 </footer>
@@ -749,8 +780,8 @@ NOT a lens zoom).
        =================================================================== -->
 <script src="../../assets/learn.js"></script>
 <script>
-    if (window.INEMA && typeof window.INEMA.init === 'function') {
-      window.INEMA.init();
+    if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') {
+      window.ARCKHÉ.init();
     }
   </script>
 </body>

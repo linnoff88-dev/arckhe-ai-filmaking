@@ -1,15 +1,46 @@
 <!DOCTYPE html>
 
 <html data-theme="papel" lang="pt-BR">
-<head>
+<head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <!-- ===================================================================
        1) ANTI-FOUC — script BLOQUEANTE, PRIMEIRO no <head>, ANTES das fontes
-          e do learn.css. Le inema.prefs (global, cross-curso) e aplica
+          e do learn.css. Le arckhe.prefs (global, cross-curso) e aplica
           data-theme + color-scheme + --measure/--leading/--fontscale +
           data-font/--font-disp/--font-body ANTES do primeiro paint.
-          try/catch total => default papel no erro (preserva a marca INEMA).
+          try/catch total => default papel no erro (preserva a marca ARCKHÉ).
           (REL = "../.." — caminho ate a pasta com assets/.)
        =================================================================== -->
 <script>
@@ -20,7 +51,7 @@
       function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
       var p = clone(DEF);
       try {
-        var raw = localStorage.getItem('inema.prefs');
+        var raw = localStorage.getItem('arckhe.prefs');
         if (raw) {
           var parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object') {
@@ -76,8 +107,8 @@
   })();
   </script>
 <!-- 2) Identidade do curso + manifesto (courseId estavel + estrutura completa) -->
-<meta content="ai-filmaking-p1" name="inema-course"/>
-<script data-inema-manifest="" type="application/json">
+<meta content="ai-filmaking-p1" name="arckhe-course"/>
+<script data-arckhe-manifest="" type="application/json">
   {
     "course": "ai-filmaking-p1",
     "tracks": [
@@ -135,34 +166,34 @@
 <!-- 4) Folha de estilos da camada de aprendizagem v3 (caminho RELATIVO) -->
 <link href="../../assets/learn.css" rel="stylesheet"/>
 <link href="https://linnoff88-dev.github.io/arckhe-ai-filmaking-p1/curso/trilha2/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ai-filmaking-p1/en/curso/trilha2/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ai-filmaking-p1/es/curso/trilha2/" hreflang="es" rel="alternate"/></head>
-<body><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="./" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="../../en/curso/trilha2/" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha2/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<body><div class="arckhe-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="./" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#6C67BD">PT</a><a href="../../en/curso/trilha2/" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha2/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
 <!-- SKIP LINK (primeiro focavel) -->
 <a class="skip" href="#reading">Pular para o conteudo</a>
 <!-- ===================== READER BAR — controles minimos ===================== -->
 <div class="reader-bar">
 <div class="reader-inner">
-<a class="wordmark" href="../../index.html">INEMA<span class="dot">.</span><span class="club">CLUB</span></a>
-<div class="reader-controls" data-inema-appearance="">
-<span class="rc-read"><span data-inema-meter="trilha:2"><span data-inema-meter-frac=""><strong>0</strong> de 19</span></span> lidas</span>
+<a class="wordmark" href="../../index.html">ARCKHÉ<span class="dot">.</span><span class="club">CLUB</span></a>
+<div class="reader-controls" data-arckhe-appearance="">
+<span class="rc-read"><span data-arckhe-meter="trilha:2"><span data-arckhe-meter-frac=""><strong>0</strong> de 19</span></span> lidas</span>
 <div aria-label="Tema de leitura" class="rc-group" role="group">
-<button aria-pressed="true" class="rc-btn" data-inema-set-theme="papel" type="button">Papel</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-theme="sepia" type="button">Sepia</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-theme="escuro" type="button">Escuro</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-theme="papel" type="button">Papel</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-theme="sepia" type="button">Sepia</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-theme="escuro" type="button">Escuro</button>
 </div>
 <div aria-label="Fonte de leitura" class="rc-group" role="group">
-<button aria-pressed="true" class="rc-btn" data-inema-set-font="serif" type="button">Serif</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-font="sans" type="button">Sans</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-font="hyperlegible" title="Atkinson Hyperlegible — legibilidade maxima" type="button">Aa↹</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-font="serif" type="button">Serif</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-font="sans" type="button">Sans</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-font="hyperlegible" title="Atkinson Hyperlegible — legibilidade maxima" type="button">Aa↹</button>
 </div>
 <div aria-label="Tamanho do texto" class="rc-group" role="group">
-<button aria-pressed="true" class="rc-btn" data-inema-set-fontscale="100" type="button">A</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-fontscale="112" type="button">A+</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-fontscale="125" type="button">A++</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-fontscale="100" type="button">A</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-fontscale="112" type="button">A+</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-fontscale="125" type="button">A++</button>
 </div>
 <div aria-label="Largura da linha" class="rc-group" role="group">
-<button aria-pressed="false" class="rc-btn" data-inema-set-linewidth="62" type="button">Estreito</button>
-<button aria-pressed="true" class="rc-btn" data-inema-set-linewidth="66" type="button">Medio</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-linewidth="70" type="button">Largo</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-linewidth="62" type="button">Estreito</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-linewidth="66" type="button">Medio</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-linewidth="70" type="button">Largo</button>
 </div>
 </div>
 </div>
@@ -176,8 +207,8 @@
 <span class="sep">·</span>
 <span>Indice da trilha</span>
 <span class="sep">·</span>
-<button data-inema-journey-open="" type="button">
-        Minha jornada <span class="inema-journey-badge" data-count="0" data-inema-journey-badge="">0</span>
+<button data-arckhe-journey-open="" type="button">
+        Minha jornada <span class="arckhe-journey-badge" data-count="0" data-arckhe-journey-badge="">0</span>
 </button>
 </nav>
 </header>
@@ -193,14 +224,14 @@
           visual do diretor, a composicao que dirige o olhar, a luz que carrega a emocao e a profundidade que
           transforma um quadro chapado em espaco habitavel.</p>
 <!-- marcador de progresso discreto da trilha: "N de M" + 1 filete fino -->
-<p class="read-meta" data-inema-meter="trilha:2">
-<span class="here" data-inema-meter-frac=""><strong>0</strong> de 19</span>
+<p class="read-meta" data-arckhe-meter="trilha:2">
+<span class="here" data-arckhe-meter-frac=""><strong>0</strong> de 19</span>
 <span>secoes lidas nesta trilha</span>
-<span class="progress-line"><span class="progress-line__fill" data-inema-meter-fill=""></span></span>
+<span class="progress-line"><span class="progress-line__fill" data-arckhe-meter-fill=""></span></span>
 </p>
 <!-- o "porque" da trilha -->
 <div class="prose">
-<p class="lede" data-inema-block="t2-porque-p1">A Trilha 1 instalou a mentalidade: o impacto e
+<p class="lede" data-arckhe-block="t2-porque-p1">A Trilha 1 instalou a mentalidade: o impacto e
             <em>controle da percepcao</em>, e a ferramenta executa direcao em vez de inventa-la. Esta trilha —
             o bloco dos <em>Fundamentos Cinematograficos</em> — pega essa mentalidade e a quebra em quatro
             vocabularios concretos, os mesmos que um cinematografo usa num set fisico. O Modulo 2.1 ensina a
@@ -216,75 +247,75 @@
 <!-- ===================== CURRICULO COMO INDICE REAL ===================== -->
 <p class="toc-head" style="margin-top:var(--s7)">O percurso — quatro modulos, na ordem</p>
 <!-- ---- ENTRADA / MODULO 2.1 ---- -->
-<section data-inema-module="2-1" data-inema-topic="modulo-2-1#indice" data-inema-track="2" id="topico-1">
+<section data-arckhe-module="2-1" data-arckhe-topic="modulo-2-1#indice" data-arckhe-track="2" id="topico-1">
 <div class="section-mark">
 <span class="where">Modulo 2.1</span><span>·</span><span>4 secoes · ~15 min</span>
 </div>
 <h2 class="head"><span class="num">2.1</span>Pensamento Visual</h2>
 <div class="prose">
-<p data-inema-block="t2-m2-1-p1">A abertura do bloco. Antes de aprender qualquer regra de composicao ou
+<p data-arckhe-block="t2-m2-1-p1">A abertura do bloco. Antes de aprender qualquer regra de composicao ou
               luz, voce aprende a <em>ler</em> — a olhar uma imagem como um diretor olha, decompondo-a em
               decisoes. Um prompt profissional, mostra a aula, nao e uma descricao bonita: e um sistema com cinco
               camadas — formato (o comportamento da camera), ambiente (a historia sem palavras), luz (a
               emocao), personagem (a contradicao) e estrutura de cena (a sequencia). O objetivo final nao e
               produzir uma imagem, e <em>criar uma pergunta na mente do espectador</em>.</p>
-<p data-inema-block="t2-m2-1-p2">
+<p data-arckhe-block="t2-m2-1-p2">
 <a class="entry-link" href="modulo-2-1.html">Ler o Modulo 2.1 →</a>
 </p>
 </div>
 </section>
 <!-- ---- ENTRADA / MODULO 2.2 ---- -->
-<section data-inema-module="2-2" data-inema-topic="modulo-2-2#indice" data-inema-track="2" id="topico-2">
+<section data-arckhe-module="2-2" data-arckhe-topic="modulo-2-2#indice" data-arckhe-track="2" id="topico-2">
 <div class="section-mark">
 <span class="where">Modulo 2.2</span><span>·</span><span>5 secoes · ~18 min</span>
 </div>
 <h2 class="head"><span class="num">2.2</span>Composicao para Cinema</h2>
 <div class="prose">
-<p data-inema-block="t2-m2-2-p1">Composicao como hierarquia visual, nao como decoracao. A aula parte de
+<p data-arckhe-block="t2-m2-2-p1">Composicao como hierarquia visual, nao como decoracao. A aula parte de
               uma constatacao pratica: por mais que voce escreva um unico prompt, o gerador devolve uma
               <em>sequencia</em> de planos — e cada plano pede uma composicao propria, com uma tarefa
               propria. Voce vai estudar a caixa de ferramentas inteira — diagonal para energia, linhas-guia
               para conduzir o olho, regra dos tercos para equilibrio, espaco negativo para isolar, simetria para
               controle, macro para o detalhe, plano amplo para a escala — e, sobretudo, aprender a usar
               <em>a composicao certa no momento certo</em>.</p>
-<p data-inema-block="t2-m2-2-p2">
+<p data-arckhe-block="t2-m2-2-p2">
 <a class="entry-link" href="modulo-2-2.html">Ler o Modulo 2.2 →</a>
 </p>
 </div>
 </section>
 <!-- ---- ENTRADA / MODULO 2.3 ---- -->
-<section data-inema-module="2-3" data-inema-topic="modulo-2-3#indice" data-inema-track="2" id="topico-3">
+<section data-arckhe-module="2-3" data-arckhe-topic="modulo-2-3#indice" data-arckhe-track="2" id="topico-3">
 <div class="section-mark">
 <span class="where">Modulo 2.3</span><span>·</span><span>5 secoes · ~18 min</span>
 </div>
 <h2 class="head"><span class="num">2.3</span>Luz e Atmosfera</h2>
 <div class="prose">
-<p data-inema-block="t2-m2-3-p1">A aula que reposiciona a luz: no cinema, luz nao e visibilidade —
+<p data-arckhe-block="t2-m2-3-p1">A aula que reposiciona a luz: no cinema, luz nao e visibilidade —
               e sentimento. Voce vai ver que a grande cinematografia muitas vezes <em>remove</em> luz em vez de
               adicionar (o negative fill que aprofunda a sombra), que um fio fino de recorte basta para definir um
               sujeito, que a suavidade vem da distancia, que toda luz precisa de uma fonte cri­vel, e que apenas
               cerca de 20% da luz deve ser vis­ivel — os 80% escondidos sao o que cria profundidade.
               Atmosfera, contraste de cor quente/fria e luz em movimento fecham o repertorio.</p>
-<p data-inema-block="t2-m2-3-p2">
+<p data-arckhe-block="t2-m2-3-p2">
 <a class="entry-link" href="modulo-2-3.html">Ler o Modulo 2.3 →</a>
 </p>
 </div>
 </section>
 <!-- ---- ENTRADA / MODULO 2.4 ---- -->
-<section data-inema-module="2-4" data-inema-topic="modulo-2-4#indice" data-inema-track="2" id="topico-4">
+<section data-arckhe-module="2-4" data-arckhe-topic="modulo-2-4#indice" data-arckhe-track="2" id="topico-4">
 <div class="section-mark">
 <span class="where">Modulo 2.4</span><span>·</span><span>5 secoes · ~18 min</span>
 </div>
 <h2 class="head"><span class="num">2.4</span>Profundidade e Estrutura Espacial</h2>
 <div class="prose">
-<p data-inema-block="t2-m2-4-p1">O fecho do bloco: como transformar imagens chapadas em espacos
+<p data-arckhe-block="t2-m2-4-p1">O fecho do bloco: como transformar imagens chapadas em espacos
               imersivos. Profundidade e a ilusao de tres dimensoes, construida ao organizar tres planos —
               primeiro plano (onde o espectador esta), meio (onde esta o sujeito) e fundo (onde mora o contexto).
               Voce vai estudar a regra das tres camadas, a separacao por foco/luz/cor, a profundidade de campo, a
               atmosfera que empurra elementos para longe, a escolha de lente que expande ou comprime o espaco e o
               parallax que revela profundidade pelo movimento. E, no centro, a ideia de que <em>distancia e
               emocao</em>.</p>
-<p data-inema-block="t2-m2-4-p2">
+<p data-arckhe-block="t2-m2-4-p2">
 <a class="entry-link" href="modulo-2-4.html">Ler o Modulo 2.4 →</a>
 </p>
 </div>
@@ -321,7 +352,7 @@
 <!-- ============================= TRILHO DE MARGEM ============================= -->
 <aside aria-label="Margem: notas de autor e seu painel de aprendizado" class="margin-rail">
 <!-- ---- MODULO 2.1 ---- -->
-<aside data-inema-rail="modulo-2-1#indice"></aside>
+<aside data-arckhe-rail="modulo-2-1#indice"></aside>
 <aside class="sidenote" data-kind="definicao">
 <div class="tag">Definicao</div>
 <b>Pensamento visual.</b> A capacidade de olhar uma imagem e enxergar as <i>decisoes</i> que a compoem
@@ -333,14 +364,14 @@
           o <i>como se sente</i> (luz) e 2.4 e o <i>espaco</i> (profundidade).
         </aside>
 <!-- ---- MODULO 2.2 ---- -->
-<aside data-inema-rail="modulo-2-2#indice"></aside>
+<aside data-arckhe-rail="modulo-2-2#indice"></aside>
 <aside class="sidenote" data-kind="definicao">
 <div class="tag">Definicao</div>
 <b>Composicao.</b> A organizacao dos elementos dentro do quadro para dirigir a atencao. Cada plano de uma
           sequencia resolve uma tarefa diferente — e pede uma composicao diferente.
         </aside>
 <!-- ---- MODULO 2.3 ---- -->
-<aside data-inema-rail="modulo-2-3#indice"></aside>
+<aside data-arckhe-rail="modulo-2-3#indice"></aside>
 <aside class="sidenote" data-kind="fonte">
 <div class="tag">Fonte</div>
           Os dez principios de luz da aula sao demonstrados com prompts reais feitos em CapCut + Seedance 2.0,
@@ -348,7 +379,7 @@
           <div class="src-line">Bloco 2 · Licao 5 — Lighting and Atmosphere</div>
 </aside>
 <!-- ---- MODULO 2.4 ---- -->
-<aside data-inema-rail="modulo-2-4#indice"></aside>
+<aside data-arckhe-rail="modulo-2-4#indice"></aside>
 <aside class="sidenote" data-kind="fundo" style="margin-bottom:0">
 <div class="tag">Indo mais fundo</div>
           A regra de ouro do 2.4: <i>todo quadro precisa de primeiro plano, meio e fundo</i>. Sem as tres camadas a
@@ -359,7 +390,7 @@
 </main>
 <!-- COLOFAO -->
 <footer class="colophon">
-<span>ARCKHÉ · Caderno do aluno</span>
+<span>Arckhé · Caderno do aluno</span>
 <span class="pg">Trilha 2 — indice</span>
 <span>Composto em Spectral &amp; Source Serif 4</span>
 </footer>
@@ -369,8 +400,8 @@
        =================================================================== -->
 <script src="../../assets/learn.js"></script>
 <script>
-    if (window.INEMA && typeof window.INEMA.init === 'function') {
-      window.INEMA.init();
+    if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') {
+      window.ARCKHÉ.init();
     }
   </script>
 </body>

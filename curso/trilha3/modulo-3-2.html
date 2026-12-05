@@ -1,15 +1,46 @@
 <!DOCTYPE html>
 
 <html data-theme="papel" lang="pt-BR">
-<head>
+<head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <!-- ===================================================================
        1) ANTI-FOUC — script BLOQUEANTE, PRIMEIRO no <head>, ANTES das fontes
-          e do learn.css. Le inema.prefs (global, cross-curso) e aplica
+          e do learn.css. Le arckhe.prefs (global, cross-curso) e aplica
           data-theme + color-scheme + --measure/--leading/--fontscale +
           data-font/--font-disp/--font-body ANTES do primeiro paint.
-          try/catch total => default papel no erro (preserva a marca INEMA).
+          try/catch total => default papel no erro (preserva a marca ARCKHÉ).
           (REL = "../.." — caminho ate a pasta com assets/.)
        =================================================================== -->
 <script>
@@ -20,7 +51,7 @@
       function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
       var p = clone(DEF);
       try {
-        var raw = localStorage.getItem('inema.prefs');
+        var raw = localStorage.getItem('arckhe.prefs');
         if (raw) {
           var parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object') {
@@ -76,8 +107,8 @@
   })();
   </script>
 <!-- 2) Identidade do curso + manifesto (courseId estavel + estrutura completa) -->
-<meta content="ai-filmaking-p1" name="inema-course"/>
-<script data-inema-manifest="" type="application/json">
+<meta content="ai-filmaking-p1" name="arckhe-course"/>
+<script data-arckhe-manifest="" type="application/json">
   {
     "course": "ai-filmaking-p1",
     "tracks": [
@@ -135,34 +166,34 @@
 <!-- 4) Folha de estilos da camada de aprendizagem v3 (caminho RELATIVO) -->
 <link href="../../assets/learn.css" rel="stylesheet"/>
 <link href="https://linnoff88-dev.github.io/arckhe-ai-filmaking-p1/curso/trilha3/modulo-3-2.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ai-filmaking-p1/en/curso/trilha3/modulo-3-2.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ai-filmaking-p1/es/curso/trilha3/modulo-3-2.html" hreflang="es" rel="alternate"/></head>
-<body><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-3-2.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="../../en/curso/trilha3/modulo-3-2.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha3/modulo-3-2.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<body><div class="arckhe-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-3-2.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#6C67BD">PT</a><a href="../../en/curso/trilha3/modulo-3-2.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha3/modulo-3-2.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
 <!-- SKIP LINK (primeiro focavel) -->
 <a class="skip" href="#reading">Pular para o conteudo</a>
 <!-- ===================== READER BAR — controles minimos ===================== -->
 <div class="reader-bar">
 <div class="reader-inner">
-<a class="wordmark" href="../../index.html">INEMA<span class="dot">.</span><span class="club">CLUB</span></a>
-<div class="reader-controls" data-inema-appearance="">
-<span class="rc-read"><span data-inema-meter="modulo:3-2"><span data-inema-meter-frac=""><strong>0</strong> de 5</span></span> lidas</span>
+<a class="wordmark" href="../../index.html">ARCKHÉ<span class="dot">.</span><span class="club">CLUB</span></a>
+<div class="reader-controls" data-arckhe-appearance="">
+<span class="rc-read"><span data-arckhe-meter="modulo:3-2"><span data-arckhe-meter-frac=""><strong>0</strong> de 5</span></span> lidas</span>
 <div aria-label="Tema de leitura" class="rc-group" role="group">
-<button aria-pressed="true" class="rc-btn" data-inema-set-theme="papel" type="button">Papel</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-theme="sepia" type="button">Sepia</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-theme="escuro" type="button">Escuro</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-theme="papel" type="button">Papel</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-theme="sepia" type="button">Sepia</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-theme="escuro" type="button">Escuro</button>
 </div>
 <div aria-label="Fonte de leitura" class="rc-group" role="group">
-<button aria-pressed="true" class="rc-btn" data-inema-set-font="serif" type="button">Serif</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-font="sans" type="button">Sans</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-font="hyperlegible" title="Atkinson Hyperlegible — legibilidade maxima" type="button">Aa↹</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-font="serif" type="button">Serif</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-font="sans" type="button">Sans</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-font="hyperlegible" title="Atkinson Hyperlegible — legibilidade maxima" type="button">Aa↹</button>
 </div>
 <div aria-label="Tamanho do texto" class="rc-group" role="group">
-<button aria-pressed="true" class="rc-btn" data-inema-set-fontscale="100" type="button">A</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-fontscale="112" type="button">A+</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-fontscale="125" type="button">A++</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-fontscale="100" type="button">A</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-fontscale="112" type="button">A+</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-fontscale="125" type="button">A++</button>
 </div>
 <div aria-label="Largura da linha" class="rc-group" role="group">
-<button aria-pressed="false" class="rc-btn" data-inema-set-linewidth="62" type="button">Estreito</button>
-<button aria-pressed="true" class="rc-btn" data-inema-set-linewidth="66" type="button">Medio</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-linewidth="70" type="button">Largo</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-linewidth="62" type="button">Estreito</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-linewidth="66" type="button">Medio</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-linewidth="70" type="button">Largo</button>
 </div>
 </div>
 </div>
@@ -176,10 +207,10 @@
 <span class="sep">·</span>
 <span>Modulo <b>3.2</b> / 5</span>
 <span class="sep">·</span>
-<span data-inema-section-counter="">Secao 1 de 5</span>
+<span data-arckhe-section-counter="">Secao 1 de 5</span>
 <span class="sep">·</span>
-<button data-inema-journey-open="" type="button">
-        Minha jornada <span class="inema-journey-badge" data-count="0" data-inema-journey-badge="">0</span>
+<button data-arckhe-journey-open="" type="button">
+        Minha jornada <span class="arckhe-journey-badge" data-count="0" data-arckhe-journey-badge="">0</span>
 </button>
 </nav>
 </header>
@@ -210,7 +241,7 @@
 </ul>
 </section>
 <!-- SUMARIO -->
-<nav aria-label="Sumario do modulo" class="toc" data-inema-toc="">
+<nav aria-label="Sumario do modulo" class="toc" data-arckhe-toc="">
 <p class="toc-head">Sumario — cinco movimentos</p>
 <ol>
 <li class="current"><span class="dot-now"></span><span class="n">1</span>
@@ -222,26 +253,26 @@
 </ol>
 </nav>
 <!-- ============================= SECAO 1 ============================= -->
-<section data-inema-module="3-2" data-inema-topic="modulo-3-2#topico-1" data-inema-track="3" id="topico-1">
+<section data-arckhe-module="3-2" data-arckhe-topic="modulo-3-2#topico-1" data-arckhe-track="3" id="topico-1">
 <div class="section-mark">
 <span class="where">Secao 1 de 5</span><span>·</span><span>O workflow</span>
 </div>
 <h2 class="head"><span class="num">1.</span>Sequencia controlada, nao imagem aleatoria</h2>
 <div class="prose">
-<p class="lede dropcap" data-inema-block="m3-2-t1-p1">O que esta etapa <em>nao</em> e: gerar imagens
+<p class="lede dropcap" data-arckhe-block="m3-2-t1-p1">O que esta etapa <em>nao</em> e: gerar imagens
               aleatorias e torcer para que combinem. O que ela e: construir uma <strong>sequencia visual
               controlada</strong>, em que cada plano tem proposito, logica narrativa e ritmo emocional.<span class="sidenote-ref">1</span>
               E assim que a IA e usada em pre-producao e desenvolvimento visual de verdade — nao como uma
               maquina de imagens bonitas, mas como uma mesa de planejamento onde o filme e pensado antes de
               existir. O <a href="https://www.freepik.com/pikaso/spaces">Freepik Spaces</a> e o ambiente onde isso
               acontece, atraves de um workflow baseado em nos.</p>
-<p data-inema-block="m3-2-t1-p2">Um workflow de <em>nos</em> e uma cadeia visual: cada caixa faz uma
+<p data-arckhe-block="m3-2-t1-p2">Um workflow de <em>nos</em> e uma cadeia visual: cada caixa faz uma
               tarefa (escrever o roteiro, criar o personagem, esbocar o storyboard, renderizar) e passa seu
               resultado adiante. Em vez de um prompt unico tentando dar conta de tudo, voce divide o trabalho em
               estagios conectados — e pode revisar, trocar ou regenerar cada estagio sem refazer o resto.
               Essa estrutura e o que transforma “pedir uma imagem” em “dirigir uma cena”.</p>
 <h3 class="sub">Os quatro passos do fluxo</h3>
-<p data-inema-block="m3-2-t1-p3">O pipeline da aula tem quatro passos, e cada um e um no (ou um par de
+<p data-arckhe-block="m3-2-t1-p3">O pipeline da aula tem quatro passos, e cada um e um no (ou um par de
               nos). <strong>Passo 1 — Roteiro:</strong> quebrar a historia em planos e definir a sequencia.
               <strong>Passo 2 — Personagem:</strong> criar a identidade visual do protagonista no gerador de
               imagem. <strong>Passo 3 — Storyboard em esboco</strong> (no assistente): gerar esbocos rusticos
@@ -296,18 +327,18 @@
 </details>
 </section>
 <!-- ============================= SECAO 2 ============================= -->
-<section data-inema-module="3-2" data-inema-topic="modulo-3-2#topico-2" data-inema-track="3" id="topico-2">
+<section data-arckhe-module="3-2" data-arckhe-topic="modulo-3-2#topico-2" data-arckhe-track="3" id="topico-2">
 <div class="section-mark">
 <span class="where">Secao 2 de 5</span><span>·</span><span>Roteiro e personagem</span>
 </div>
 <h2 class="head"><span class="num">2.</span>Roteiro e personagem: os dois primeiros nos</h2>
 <div class="prose">
-<p class="lede" data-inema-block="m3-2-t2-p1">Tudo comeca pelo <em>roteiro</em>, e o roteiro, aqui, e um
+<p class="lede" data-arckhe-block="m3-2-t2-p1">Tudo comeca pelo <em>roteiro</em>, e o roteiro, aqui, e um
               trabalho de quebra: pegar a historia e dividi-la em planos, definindo a sequencia. Nao e prosa
               literaria — e uma lista de planos com proposito (SHOT 1, SHOT 2, ...). Esse no e a coluna que
               todos os outros vao referenciar; se a sequencia esta clara aqui, o storyboard e o render herdam
               clareza. Se esta vaga, a vagueza se propaga.</p>
-<p data-inema-block="m3-2-t2-p2">O segundo no e o <em>personagem</em>: criar a identidade visual do
+<p data-arckhe-block="m3-2-t2-p2">O segundo no e o <em>personagem</em>: criar a identidade visual do
               protagonista no gerador de imagem. Como vimos no pipeline de pre-producao, isso e feito em condicoes
               controladas — um personagem consistente, com rosto e figurino estaveis, que possa reaparecer em
               todos os planos sem deriva.<span class="sidenote-ref">3</span> Um aviso etico que a fonte deixa
@@ -316,7 +347,7 @@
 </div>
 <!-- prompt pronto: roteiro como shot list -->
 <div class="prose">
-<p data-inema-block="m3-2-t2-p3">O no de roteiro — uma lista de planos clara, pronta para os
+<p data-arckhe-block="m3-2-t2-p3">O no de roteiro — uma lista de planos clara, pronta para os
               nos seguintes referenciarem:</p>
 <div class="codeblock"><span class="c"># No 1 — roteiro como shot list (defina a sequencia, plano a plano)</span>
 <span class="k">Story:</span> a lone driver crosses an empty desert highway at dawn, searching.
@@ -371,27 +402,27 @@
 </div>
 </section>
 <!-- ============================= SECAO 3 ============================= -->
-<section data-inema-module="3-2" data-inema-topic="modulo-3-2#topico-3" data-inema-track="3" id="topico-3">
+<section data-arckhe-module="3-2" data-arckhe-topic="modulo-3-2#topico-3" data-arckhe-track="3" id="topico-3">
 <div class="section-mark">
 <span class="where">Secao 3 de 5</span><span>·</span><span>Storyboard</span>
 </div>
 <h2 class="head"><span class="num">3.</span>O storyboard em esboco</h2>
 <div class="prose">
-<p class="lede" data-inema-block="m3-2-t3-p1">O terceiro no usa um <em>assistente</em> para gerar
+<p class="lede" data-arckhe-block="m3-2-t3-p1">O terceiro no usa um <em>assistente</em> para gerar
               esbocos rusticos de composicao — o foco e enquadramento, blocking e ritmo, <strong>nao
               detalhe</strong>. Este e o lugar de resolver a progressao da cena enquanto ainda e barato: um esboco
               em preto e branco, estilo lapis, que mostra a silhueta legivel de cada plano sem se perder em micro
               acabamento. O instrutor pede explicitamente uma estrutura rigida — seis quadros numa grade 2x3,
               cada um com proporcao cinematografica horizontal (16:9, com letterbox), sem inventar planos novos e
               sem mudar a ordem.<span class="sidenote-ref">4</span></p>
-<p data-inema-block="m3-2-t3-p2">A precisao do prompt importa porque o gerador, deixado solto, tende a
+<p data-arckhe-block="m3-2-t3-p2">A precisao do prompt importa porque o gerador, deixado solto, tende a
               fazer quadros quadrados, mais ou menos de seis, ou a fundir planos. Por isso as regras sao
               <em>enfaticas e priorizadas</em>: uma imagem unica, grade limpa, exatamente seis painess, conteudo
               widescreen dentro de cada painel. Quanto mais explicita a regra de layout, menos o gerador improvisa.</p>
 </div>
 <!-- prompt pronto: storyboard em esboço (2x3) -->
 <div class="prose">
-<p data-inema-block="m3-2-t3-p3">O prompt do storyboard em esboco, com as regras de layout que mantem
+<p data-arckhe-block="m3-2-t3-p3">O prompt do storyboard em esboco, com as regras de layout que mantem
               a grade sob controle — pronto para colar no no assistente:</p>
 <div class="codeblock"><span class="c"># No 3 — storyboard em esboco (grade 2x3, esboco a lapis, sem cor)</span>
 <span class="k">Goal:</span> one single cinematic storyboard image, exactly 6 frames in a strict 2x3 grid.
@@ -450,18 +481,18 @@ do NOT replicate any real identifiable person.
 </details>
 </section>
 <!-- ============================= SECAO 4 ============================= -->
-<section data-inema-module="3-2" data-inema-topic="modulo-3-2#topico-4" data-inema-track="3" id="topico-4">
+<section data-arckhe-module="3-2" data-arckhe-topic="modulo-3-2#topico-4" data-arckhe-track="3" id="topico-4">
 <div class="section-mark">
 <span class="where">Secao 4 de 5</span><span>·</span><span>Render</span>
 </div>
 <h2 class="head"><span class="num">4.</span>O render cinematografico</h2>
 <div class="prose">
-<p class="lede" data-inema-block="m3-2-t4-p1">O quarto no — um <em>segundo</em> assistente —
+<p class="lede" data-arckhe-block="m3-2-t4-p1">O quarto no — um <em>segundo</em> assistente —
               traduz os esbocos em quadros realistas, coloridos e renderizados, como um estagio de previsualizacao.
               Aqui o objetivo muda: o resultado deve parecer <strong>film still de live-action de verdade</strong>
               — nao ilustracao, nao concept art, nao render estilizado. E o ponto em que a composicao
               aprovada no esboco ganha luz, cor e materialidade.<span class="sidenote-ref">5</span></p>
-<p data-inema-block="m3-2-t4-p2">A chave esta na <em>referencia dupla</em>: o render usa
+<p data-arckhe-block="m3-2-t4-p2">A chave esta na <em>referencia dupla</em>: o render usa
               <span class="code-inline">@sketch</span> como referencia de composicao e
               <span class="code-inline">@character</span> como referencia do personagem. A meta critica e
               <strong>recriar o storyboard do esboco com a maior fidelidade possivel</strong> — preservando
@@ -471,7 +502,7 @@ do NOT replicate any real identifiable person.
 </div>
 <!-- prompt pronto: render cinematográfico -->
 <div class="prose">
-<p data-inema-block="m3-2-t4-p3">O prompt do render, com a referencia dupla <span class="code-inline">@sketch</span>
+<p data-arckhe-block="m3-2-t4-p3">O prompt do render, com a referencia dupla <span class="code-inline">@sketch</span>
               + <span class="code-inline">@character</span> — pronto para o segundo assistente:</p>
 <div class="codeblock"><span class="c"># No 4 — render cinematografico (do esboco ao film still realista)</span>
 <span class="k">References:</span> use @sketch as composition reference and @character as character reference.
@@ -513,34 +544,34 @@ aspect ratio ~16:9.
 </svg>
 </figure>
 <div class="prose">
-<p data-inema-block="m3-2-t4-p4">Vale repetir o aviso da fonte, porque ele e o que separa expectativa de
+<p data-arckhe-block="m3-2-t4-p4">Vale repetir o aviso da fonte, porque ele e o que separa expectativa de
               frustracao: o primeiro resultado <em>nao</em> sai perfeito. O assistente pode errar a composicao,
               trocar um detalhe do personagem ou ignorar uma regra de layout. <strong>Iterar e parte do oficio</strong>
               — regenere, ajuste a referencia, e va guardando os quadros que de fato batem com o esboco.</p>
 </div>
 </section>
 <!-- ============================= SECAO 5 ============================= -->
-<section data-inema-module="3-2" data-inema-topic="modulo-3-2#topico-5" data-inema-track="3" id="topico-5">
+<section data-arckhe-module="3-2" data-arckhe-topic="modulo-3-2#topico-5" data-arckhe-track="3" id="topico-5">
 <div class="section-mark">
 <span class="where">Secao 5 de 5</span><span>·</span><span>A direcao</span>
 </div>
 <h2 class="head"><span class="num">5.</span>A logica de direcao da sequencia</h2>
 <div class="prose">
-<p class="lede" data-inema-block="m3-2-t5-p1">Por que <em>esta</em> sequencia de seis planos funciona?
+<p class="lede" data-arckhe-block="m3-2-t5-p1">Por que <em>esta</em> sequencia de seis planos funciona?
               Porque cada plano tem um trabalho dramatico, e a ordem deles forma um arco. <strong>Plano 1
               (amplo):</strong> estabelece espaco, isolamento, escala. <strong>Plano 2 (personagem):</strong> muda
               para a emocao humana, cria conexao. <strong>Plano 3 (close de acao):</strong> gera tensao pelo gesto.
               <strong>Plano 4 (dentro do carro):</strong> muda a perspectiva, constroi imersao. <strong>Plano 5
               (movimento):</strong> a acao vira movimento, a energia sobe. <strong>Plano 6 (amplo de novo):</strong>
               volta a escala, cria fechamento e continuacao.</p>
-<p data-inema-block="m3-2-t5-p2">O arco narrativo, em uma linha, e: <strong>espaco → personagem
+<p data-arckhe-block="m3-2-t5-p2">O arco narrativo, em uma linha, e: <strong>espaco → personagem
               → acao → movimento → desfecho.</strong> Tres principios sustentam a sequencia: cada
               plano tem um proposito definido; a variacao de escala de plano cria ritmo; a composicao guia a
               atencao. Juntos, eles fazem a cena expressar — no exemplo — solidao, determinacao e
               movimento para a frente. Repare que o <em>plano amplo de volta</em> no fim nao e repeticao: e o que
               fecha o ciclo e, ao mesmo tempo, deixa a porta aberta para a proxima cena.</p>
 <h3 class="sub">O que voce tem no final — e para onde vai</h3>
-<p data-inema-block="m3-2-t5-p3">Ao fim do fluxo voce tem um roteiro em planos, um personagem
+<p data-arckhe-block="m3-2-t5-p3">Ao fim do fluxo voce tem um roteiro em planos, um personagem
               consistente, um storyboard em esboco e seis quadros cinematograficos renderizados — um
               <strong>pacote de previsualizacao</strong> da cena. Esses quadros nao sao o destino: sao a
               materia-prima da proxima aula. No Modulo 3.3, eles ganham movimento no Seedance. Guarde o modulo em
@@ -613,28 +644,28 @@ aspect ratio ~16:9.
 <section aria-label="Minha jornada — progresso consolidado" class="journey">
 <div class="journey-top">
 <h2><span class="ico">❧</span> Minha jornada</h2>
-<button class="journey-cta" data-inema-journey-open="" type="button">Abrir caderno →</button>
+<button class="journey-cta" data-arckhe-journey-open="" type="button">Abrir caderno →</button>
 </div>
 <div class="journey-body">
 <div class="jstat">
 <div class="k">Neste modulo</div>
-<div class="v" data-inema-meter="modulo:3-2">
-<span data-inema-meter-frac=""><strong>0</strong> de 5</span> <span class="nm">secoes lidas</span>
-<div class="progress-line"><span class="progress-line__fill" data-inema-meter-fill=""></span></div>
+<div class="v" data-arckhe-meter="modulo:3-2">
+<span data-arckhe-meter-frac=""><strong>0</strong> de 5</span> <span class="nm">secoes lidas</span>
+<div class="progress-line"><span class="progress-line__fill" data-arckhe-meter-fill=""></span></div>
 </div>
 </div>
 <div class="jstat">
 <div class="k">Na trilha 3</div>
-<div class="v" data-inema-meter="trilha:3">
-<span data-inema-meter-frac=""><strong>0</strong> de 24</span> <span class="nm">topicos</span>
-<div class="progress-line"><span class="progress-line__fill" data-inema-meter-fill=""></span></div>
+<div class="v" data-arckhe-meter="trilha:3">
+<span data-arckhe-meter-frac=""><strong>0</strong> de 24</span> <span class="nm">topicos</span>
+<div class="progress-line"><span class="progress-line__fill" data-arckhe-meter-fill=""></span></div>
 </div>
 </div>
 <div class="jstat">
 <div class="k">No curso</div>
-<div class="v" data-inema-meter="curso">
-<span data-inema-meter-frac=""><strong>0</strong> de 138</span> <span class="nm">percorrido</span>
-<div class="progress-line"><span class="progress-line__fill" data-inema-meter-fill=""></span></div>
+<div class="v" data-arckhe-meter="curso">
+<span data-arckhe-meter-frac=""><strong>0</strong> de 138</span> <span class="nm">percorrido</span>
+<div class="progress-line"><span class="progress-line__fill" data-arckhe-meter-fill=""></span></div>
 </div>
 </div>
 </div>
@@ -651,7 +682,7 @@ aspect ratio ~16:9.
 <!-- ============================= TRILHO DE MARGEM ============================= -->
 <aside aria-label="Margem: notas de autor, definicoes e seu painel de aprendizado" class="margin-rail">
 <!-- ---- SECAO 1 ---- -->
-<aside data-inema-rail="modulo-3-2#topico-1"></aside>
+<aside data-arckhe-rail="modulo-3-2#topico-1"></aside>
 <aside class="sidenote" data-kind="definicao">
 <div class="tag">Definicao</div>
 <b>Workflow de nos.</b> Uma cadeia visual de caixas, cada uma com uma tarefa, passando o resultado
@@ -664,7 +695,7 @@ aspect ratio ~16:9.
           <div class="src-line">freepik.com · pikaso/spaces</div>
 </aside>
 <!-- ---- SECAO 2 ---- -->
-<aside data-inema-rail="modulo-3-2#topico-2"></aside>
+<aside data-arckhe-rail="modulo-3-2#topico-2"></aside>
 <aside class="sidenote" data-kind="definicao">
 <div class="tag">Definicao</div>
 <b>Roteiro como shot list.</b> Nao prosa, mas a historia quebrada em planos numerados (SHOT 1–6).
@@ -676,7 +707,7 @@ aspect ratio ~16:9.
           de uma referencia limpa, reusada plano a plano.
         </aside>
 <!-- ---- SECAO 3 ---- -->
-<aside data-inema-rail="modulo-3-2#topico-3"></aside>
+<aside data-arckhe-rail="modulo-3-2#topico-3"></aside>
 <aside class="sidenote" data-kind="definicao">
 <div class="tag">Definicao</div>
 <b>Letterbox.</b> As margens horizontais que enquadram um quadro 16:9 dentro de um painel. E o que faz o
@@ -688,7 +719,7 @@ aspect ratio ~16:9.
           composicao — que e o que precisa estar certo antes do render.
         </aside>
 <!-- ---- SECAO 4 ---- -->
-<aside data-inema-rail="modulo-3-2#topico-4"></aside>
+<aside data-arckhe-rail="modulo-3-2#topico-4"></aside>
 <aside class="sidenote" data-kind="definicao">
 <div class="tag">Definicao</div>
 <b>Referencia dupla.</b> No render, <span class="code-inline">@sketch</span> entrega a composicao e
@@ -701,7 +732,7 @@ aspect ratio ~16:9.
           aprovada no esboco, agora com luz, cor e materialidade.
         </aside>
 <!-- ---- SECAO 5 ---- -->
-<aside data-inema-rail="modulo-3-2#topico-5"></aside>
+<aside data-arckhe-rail="modulo-3-2#topico-5"></aside>
 <aside class="sidenote" data-kind="definicao">
 <div class="tag">Definicao</div>
 <b>Arco da sequencia.</b> Espaco → personagem → acao → movimento → desfecho. Cada
@@ -717,7 +748,7 @@ aspect ratio ~16:9.
 </main>
 <!-- COLOFAO -->
 <footer class="colophon">
-<span>ARCKHÉ · Caderno do aluno</span>
+<span>Arckhé · Caderno do aluno</span>
 <span class="pg">Modulo 3.2 — folio x</span>
 <span>Composto em Spectral &amp; Source Serif 4</span>
 </footer>
@@ -727,8 +758,8 @@ aspect ratio ~16:9.
        =================================================================== -->
 <script src="../../assets/learn.js"></script>
 <script>
-    if (window.INEMA && typeof window.INEMA.init === 'function') {
-      window.INEMA.init();
+    if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') {
+      window.ARCKHÉ.init();
     }
   </script>
 </body>

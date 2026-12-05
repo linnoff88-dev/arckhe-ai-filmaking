@@ -1,15 +1,46 @@
 <!DOCTYPE html>
 
 <html data-theme="papel" lang="es">
-<head>
+<head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <!-- ===================================================================
        1) ANTI-FOUC — script BLOQUEANTE, PRIMEIRO no <head>, ANTES das fontes
-          e do learn.css. Le inema.prefs (global, cross-curso) e aplica
+          e do learn.css. Le arckhe.prefs (global, cross-curso) e aplica
           data-theme + color-scheme + --measure/--leading/--fontscale +
           data-font/--font-disp/--font-body ANTES do primeiro paint.
-          try/catch total => default papel no erro (preserva a marca INEMA).
+          try/catch total => default papel no erro (preserva a marca ARCKHÉ).
           (REL = "../.." — caminho ate a pasta com assets/.)
        =================================================================== -->
 <script>
@@ -20,7 +51,7 @@
       function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
       var p = clone(DEF);
       try {
-        var raw = localStorage.getItem('inema.prefs');
+        var raw = localStorage.getItem('arckhe.prefs');
         if (raw) {
           var parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object') {
@@ -76,8 +107,8 @@
   })();
   </script>
 <!-- 2) Identidade do curso + manifesto (courseId estavel + estrutura completa) -->
-<meta content="ai-filmaking-p1" name="inema-course"/>
-<script data-inema-manifest="" type="application/json">
+<meta content="ai-filmaking-p1" name="arckhe-course"/>
+<script data-arckhe-manifest="" type="application/json">
   {
     "course": "ai-filmaking-p1",
     "tracks": [
@@ -135,34 +166,34 @@
 <!-- 4) Folha de estilos da camada de aprendizagem v3 (caminho RELATIVO) -->
 <link href="../../../assets/learn.css" rel="stylesheet"/>
 <link href="https://linnoff88-dev.github.io/arckhe-ai-filmaking-p1/curso/trilha5/modulo-5-3.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ai-filmaking-p1/en/curso/trilha5/modulo-5-3.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ai-filmaking-p1/es/curso/trilha5/modulo-5-3.html" hreflang="es" rel="alternate"/></head>
-<body><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha5/modulo-5-3.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../../../en/curso/trilha5/modulo-5-3.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="modulo-5-3.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">ES</a></div>
+<body><div class="arckhe-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha5/modulo-5-3.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../../../en/curso/trilha5/modulo-5-3.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="modulo-5-3.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#6C67BD">ES</a></div>
 <!-- SKIP LINK (primeiro focavel) -->
 <a class="skip" href="#reading">Saltar al contenido</a>
 <!-- ===================== READER BAR — controles minimos ===================== -->
 <div class="reader-bar">
 <div class="reader-inner">
-<a class="wordmark" href="../../index.html">INEMA<span class="dot">.</span><span class="club">CLUB</span></a>
-<div class="reader-controls" data-inema-appearance="">
-<span class="rc-read"><span data-inema-meter="modulo:5-3"><span data-inema-meter-frac=""><strong>0</strong> de 5</span></span> leídas</span>
+<a class="wordmark" href="../../index.html">ARCKHÉ<span class="dot">.</span><span class="club">CLUB</span></a>
+<div class="reader-controls" data-arckhe-appearance="">
+<span class="rc-read"><span data-arckhe-meter="modulo:5-3"><span data-arckhe-meter-frac=""><strong>0</strong> de 5</span></span> leídas</span>
 <div aria-label="Tema de lectura" class="rc-group" role="group">
-<button aria-pressed="true" class="rc-btn" data-inema-set-theme="papel" type="button">Papel</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-theme="sepia" type="button">Sepia</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-theme="escuro" type="button">Oscuro</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-theme="papel" type="button">Papel</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-theme="sepia" type="button">Sepia</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-theme="escuro" type="button">Oscuro</button>
 </div>
 <div aria-label="Fuente de lectura" class="rc-group" role="group">
-<button aria-pressed="true" class="rc-btn" data-inema-set-font="serif" type="button">Serif</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-font="sans" type="button">Sans</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-font="hyperlegible" title="Atkinson Hyperlegible — máxima legibilidad" type="button">Aa↹</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-font="serif" type="button">Serif</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-font="sans" type="button">Sans</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-font="hyperlegible" title="Atkinson Hyperlegible — máxima legibilidad" type="button">Aa↹</button>
 </div>
 <div aria-label="Tamaño del texto" class="rc-group" role="group">
-<button aria-pressed="true" class="rc-btn" data-inema-set-fontscale="100" type="button">A</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-fontscale="112" type="button">A+</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-fontscale="125" type="button">A++</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-fontscale="100" type="button">A</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-fontscale="112" type="button">A+</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-fontscale="125" type="button">A++</button>
 </div>
 <div aria-label="Ancho de línea" class="rc-group" role="group">
-<button aria-pressed="false" class="rc-btn" data-inema-set-linewidth="62" type="button">Estrecho</button>
-<button aria-pressed="true" class="rc-btn" data-inema-set-linewidth="66" type="button">Medio</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-linewidth="70" type="button">Ancho</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-linewidth="62" type="button">Estrecho</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-linewidth="66" type="button">Medio</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-linewidth="70" type="button">Ancho</button>
 </div>
 </div>
 </div>
@@ -176,10 +207,10 @@
 <span class="sep">·</span>
 <span>Módulo <b>5.3</b> / 4</span>
 <span class="sep">·</span>
-<span data-inema-section-counter="">Sección 1 de 5</span>
+<span data-arckhe-section-counter="">Sección 1 de 5</span>
 <span class="sep">·</span>
-<button data-inema-journey-open="" type="button">
-        Mi recorrido <span class="inema-journey-badge" data-count="0" data-inema-journey-badge="">0</span>
+<button data-arckhe-journey-open="" type="button">
+        Mi recorrido <span class="arckhe-journey-badge" data-count="0" data-arckhe-journey-badge="">0</span>
 </button>
 </nav>
 </header>
@@ -213,7 +244,7 @@
 </ul>
 </section>
 <!-- SUMARIO -->
-<nav aria-label="Resumen del módulo" class="toc" data-inema-toc="">
+<nav aria-label="Resumen del módulo" class="toc" data-arckhe-toc="">
 <p class="toc-head">Resumen: cinco movimientos</p>
 <ol>
 <li class="current"><span class="dot-now"></span><span class="n">1</span>
@@ -225,24 +256,24 @@
 </ol>
 </nav>
 <!-- ============================= SECAO 1 ============================= -->
-<section data-inema-module="5-3" data-inema-topic="modulo-5-3#topico-1" data-inema-track="5" id="topico-1">
+<section data-arckhe-module="5-3" data-arckhe-topic="modulo-5-3#topico-1" data-arckhe-track="5" id="topico-1">
 <div class="section-mark">
 <span class="where">Sección 1 de 5</span><span>·</span><span>Atmósfera</span>
 </div>
 <h2 class="head"><span class="num">1.</span>La respiración del encuadre</h2>
 <div class="prose">
-<p class="lede dropcap" data-inema-block="m5-3-t1-p1">Empieza por una observación sencilla y radical:
+<p class="lede dropcap" data-arckhe-block="m5-3-t1-p1">Empieza por una observación sencilla y radical:
               <em>el mundo real nunca es perfectamente estático.</em><span class="sidenote-ref">1</span> Incluso el
               ambiente más quieto contiene micromovimientos — polvo flotando en el aire, humo elevándose a lo lejos,
               vapor, partículas a la deriva, inestabilidad atmosférica. El ojo registra todo esto constantemente, sin
               darse cuenta de que lo registra. Y cuando este micromovimiento <em>desaparece</em>, la imagen digital
               empieza a parecer sintética de inmediato. Un cuadro técnicamente perfecto, pero absolutamente quieto,
               suena falso, y es difícil decir por qué hasta que nombras lo que falta: la respiración.</p>
-<p data-inema-block="m5-3-t1-p2">Las partículas no son simplemente «efectos visuales». En
+<p data-arckhe-block="m5-3-t1-p2">Las partículas no son simplemente «efectos visuales». En
               el lenguaje del cine, funcionan como acción ambiental, realismo atmosférico, textura emocional y
               continuidad visual. Moldean cómo se <em>siente</em>, cómo se comporta la luz, cómo se percibe la acción dentro del encuadre. Piensa en ellas como la capa que transforma una pantalla digital estéril en un cuadro vivo que respira. Sin partículas, la escena es plana; con ellas, gana presencia.</p>
 <h3 class="sub">Qué crean las partículas</h3>
-<p data-inema-block="m5-3-t1-p3">La clase enumera cinco aportes, y vale la pena guardarlos. <strong>Atmósfera:</strong>
+<p data-arckhe-block="m5-3-t1-p3">La clase enumera cinco aportes, y vale la pena guardarlos. <strong>Atmósfera:</strong>
               el humor, el tono y la textura de un lugar. <strong>Movimiento:</strong> la sensación de velocidad, viento y
               energía dinámica. <strong>Realismo:</strong> los microdetalles que reflejan el mundo físico.
               <strong>Profundidad:</strong> composiciones en capas que separan el primer plano y el fondo — el
@@ -313,19 +344,19 @@
 </details>
 </section>
 <!-- ============================= SECAO 2 ============================= -->
-<section data-inema-module="5-3" data-inema-topic="modulo-5-3#topico-2" data-inema-track="5" id="topico-2">
+<section data-arckhe-module="5-3" data-arckhe-topic="modulo-5-3#topico-2" data-arckhe-track="5" id="topico-2">
 <div class="section-mark">
 <span class="where">Sección 2 de 5</span><span>·</span><span>Comportamiento</span>
 </div>
 <h2 class="head"><span class="num">2.</span>Sistemas dirigidos por el comportamiento</h2>
 <div class="prose">
-<p class="lede" data-inema-block="m5-3-t2-p1">Para usar partículas con intención, conviene entender qué
+<p class="lede" data-arckhe-block="m5-3-t2-p1">Para usar partículas con intención, conviene entender qué
               hacen <em>son</em>, técnicamente. Un sistema de partículas simula elementos microdinámicos —
               fuego, humo, chispas, lluvia, polvo, brasas, caos atmosférico — y su comportamiento está regido
               por un puñado de fuerzas: emisores, velocidad, turbulencia, gravedad, colisiones, simulación de
               fuerzas y aleatoriedad procedural. No dibujas cada partícula; defines las <em>reglas</em> a
               la que todas obedecen.</p>
-<p data-inema-block="m5-3-t2-p2">Aquí está la idea central: las partículas son <strong>sistemas dirigidos
+<p data-arckhe-block="m5-3-t2-p2">Aquí está la idea central: las partículas son <strong>sistemas dirigidos
               por el comportamiento</strong>, no objetos animados a mano.<span class="sidenote-ref">2</span> En vez de
               controlar cada elemento individualmente, el artista controla la lógica del movimiento y la interacción con el
               entorno. Esto es exactamente <em>imprevisibilidad procedimental</em> que crea el realismo —recuerda
@@ -334,7 +365,7 @@
               puede animar a mano mil chispas convincentes; pero un sistema con las fuerzas adecuadas las genera todas, y
               cada una es diferente.</p>
 <h3 class="sub">Por qué esto encaja tan bien con la IA</h3>
-<p data-inema-block="m5-3-t2-p3">Esa naturaleza «por comportamiento» es lo que hace de la
+<p data-arckhe-block="m5-3-t2-p3">Esa naturaleza «por comportamiento» es lo que hace de la
 partícula la aliada perfecta del cine con IA. Construir una simulación de partículas real exige
 software pesado, rigs y horas de cálculo: el costoso territorio del CGI tradicional. La IA genera el
               <em>visual</em> de ese comportamiento a partir de una descripción de movimiento: pides “humo
@@ -386,20 +417,20 @@ software pesado, rigs y horas de cálculo: el costoso territorio del CGI tradici
 </details>
 </section>
 <!-- ============================= SECAO 3 ============================= -->
-<section data-inema-module="5-3" data-inema-topic="modulo-5-3#topico-3" data-inema-track="5" id="topico-3">
+<section data-arckhe-module="5-3" data-arckhe-topic="modulo-5-3#topico-3" data-arckhe-track="5" id="topico-3">
 <div class="section-mark">
 <span class="where">Sección 3 de 5</span><span>·</span><span>Disfraz</span>
 </div>
 <h2 class="head"><span class="num">3.</span>Las partículas ocultan los defectos de la IA</h2>
 <div class="prose">
-<p class="lede" data-inema-block="m5-3-t3-p1">Esta es la sección que justifica el subtítulo de la lección:
+<p class="lede" data-arckhe-block="m5-3-t3-p1">Esta es la sección que justifica el subtítulo de la lección:
 «la herramienta secreta del director de IA». El video generado por IA aún sufre de
 problemas de crecimiento conocidos: morfismo impredecible, inconsistencia anatómica, inestabilidad
 temporal, bordes que tiemblan, incoherencia geométrica. Las transformaciones directas exponen esos artefactos,
 porque el modelo intenta mantener una continuidad imposible entre formas radicalmente diferentes. Y
 aquí las partículas hacen algo genial: <strong>esconden las imperfecciones mediante el movimiento
               atmosférico.</strong></p>
-<p data-inema-block="m5-3-t3-p2">En vez de luchar por una transformación matemáticamente perfecta —
+<p data-arckhe-block="m5-3-t3-p2">En vez de luchar por una transformación matemáticamente perfecta —
               una batalla que la IA pierde—, el realizador profesional usa la física para engañar al ojo.<span class="sidenote-ref">3</span>
               Son cuatro movimientos. <strong>Ocultar la topología:</strong> el humo denso esconde el instante exacto en
               que la forma cambia. <strong>Suavizar los bordes:</strong> la bruma atmosférica difunde contornos
@@ -408,7 +439,7 @@ aquí las partículas hacen algo genial: <strong>esconden las imperfecciones med
               atención:</strong> la turbulencia cinética atrae la mirada hacia el movimiento del entorno, en vez de hacia la
               falla del sujeto.</p>
 <h3 class="sub">El elogio de la abstracción transicional</h3>
-<p data-inema-block="m5-3-t3-p3">El nombre técnico para esto es <span class="dfn"><details class="dfn"><summary>abstracción transicional</summary><span class="body"><b>Abstracción transicional</b> es la técnica de cubrir una transformación inestable con una capa atmosférica (humo, sombra, disolución) durante el tramo en que cambia la forma. En vez de mostrar la transformación limpia — que expone artefactos — la vuelves temporalmente abstracta, y el ojo la acepta.</span></details></span>:
+<p data-arckhe-block="m5-3-t3-p3">El nombre técnico para esto es <span class="dfn"><details class="dfn"><summary>abstracción transicional</summary><span class="body"><b>Abstracción transicional</b> es la técnica de cubrir una transformación inestable con una capa atmosférica (humo, sombra, disolución) durante el tramo en que cambia la forma. En vez de mostrar la transformación limpia — que expone artefactos — la vuelves temporalmente abstracta, y el ojo la acepta.</span></details></span>:
               durante la transformación, la forma se convierte en <em>temporalmente inestable</em> a propósito. El público
               deja de enfocarse en la anatomía y pasa a seguir el movimiento, la energía, el comportamiento ambiental. Eso
               reduce drásticamente la complejidad de producción — nada de rigs ni simulaciones detalladas —
@@ -455,16 +486,16 @@ aquí las partículas hacen algo genial: <strong>esconden las imperfecciones med
 </div>
 </section>
 <!-- ============================= SECAO 4 ============================= -->
-<section data-inema-module="5-3" data-inema-topic="modulo-5-3#topico-4" data-inema-track="5" id="topico-4">
+<section data-arckhe-module="5-3" data-arckhe-topic="modulo-5-3#topico-4" data-arckhe-track="5" id="topico-4">
 <div class="section-mark">
 <span class="where">Sección 4 de 5</span><span>·</span><span>Conceptos</span>
 </div>
 <h2 class="head"><span class="num">4.</span>Cuatro conceptos de partículas</h2>
 <div class="prose">
-<p class="lede" data-inema-block="m5-3-t4-p1">La clase nombra cuatro conceptos profesionales de VFX que
+<p class="lede" data-arckhe-block="m5-3-t4-p1">La clase nombra cuatro conceptos profesionales de VFX que
               estructuran escenas dirigidas por partículas. Vale la pena conocerlos porque se convierten en <em>vocabulario de
               prompt</em>: pedir el concepto correcto es más eficaz que pedir «más humo».</p>
-<p data-inema-block="m5-3-t4-p2"><strong>Oclusión transicional:</strong> usar una ráfaga de partículas
+<p data-arckhe-block="m5-3-t4-p2"><strong>Oclusión transicional:</strong> usar una ráfaga de partículas
               para enmascarar artefactos de transformación durante la acción — el chorro de humo que cubre el cambio.
               <strong>Integración volumétrica:</strong> dejar que las partículas capten y dispersen la luz
               naturalmente dentro del espacio tridimensional, creando profundidad atmosférica — el haz de luz
@@ -474,7 +505,7 @@ aquí las partículas hacen algo genial: <strong>esconden las imperfecciones med
               cinéticas:</strong> combinar varios sistemas a diferentes velocidades (niebla + chispa) para
               construir profundidad cinematográfica y riqueza de movimiento.</p>
 <h3 class="sub">Cómo pedir en el prompt</h3>
-<p data-inema-block="m5-3-t4-p3">El prompt profesional de partículas no describe solo al personaje y la acción
+<p data-arckhe-block="m5-3-t4-p3">El prompt profesional de partículas no describe solo al personaje y la acción
               — describe condiciones atmosféricas, comportamiento del movimiento, turbulencia, interacción
               ambiental, iluminación volumétrica y flujo de energía. Los mejores prompts especifican: luz y rayos
               volumétricos, densidad atmosférica, turbulencia y dirección del viento, el comportamiento del movimiento de las
@@ -489,7 +520,7 @@ aquí las partículas hacen algo genial: <strong>esconden las imperfecciones med
 <span class="k">kinetic_layering:</span> near dust fast, mid haze slow, distant smoke barely moving — three depth layers.
 <span class="k">temporal_smoothing:</span> continuous falling particles to mask frame flicker.
 <span class="k">estilo:</span> cinematic, photoreal, deep shadows, volumetric, no flat CGI.</div>
-<p data-inema-block="m5-3-t4-p4">Fíjate en que ese prompt es, por sí mismo, un prompt por bloques: cada
+<p data-arckhe-block="m5-3-t4-p4">Fíjate en que ese prompt es, por sí mismo, un prompt por bloques: cada
               campo aísla una decisión, como enseñó el Módulo 5.1. Las partículas no son un elemento más de la lista:
               atraviesan toda la escena, desde la luz hasta la profundidad. Precisamente por eso son el sustituto más
               eficiente del CGI costoso: una frase de atmósfera bien construida ofrece lo que costaría horas de
@@ -516,18 +547,18 @@ aquí las partículas hacen algo genial: <strong>esconden las imperfecciones med
 </figure>
 </section>
 <!-- ============================= SECAO 5 ============================= -->
-<section data-inema-module="5-3" data-inema-topic="modulo-5-3#topico-5" data-inema-track="5" id="topico-5">
+<section data-arckhe-module="5-3" data-arckhe-topic="modulo-5-3#topico-5" data-arckhe-track="5" id="topico-5">
 <div class="section-mark">
 <span class="where">Sección 5 de 5</span><span>·</span><span>Caso</span>
 </div>
 <h2 class="head"><span class="num">5.</span>La transformación: mujer en gato</h2>
 <div class="prose">
-<p class="lede" data-inema-block="m5-3-t5-p1">La clase termina con un caso que demuestra todo lo anterior:
+<p class="lede" data-arckhe-block="m5-3-t5-p1">La clase termina con un caso que demuestra todo lo anterior:
               una mujer transformándose en un gato negro. Un morfismo directo entre la anatomía humana y la felina
               <em>debería</em> ser una pesadilla para la IA: las proporciones, las siluetas, la estructura ósea y el lenguaje
               del movimiento cambian de forma demasiado agresiva. Si se hiciera de manera limpia, el resultado sería artificial,
               casi cómico. Y aun así, la escena funciona de maravilla. ¿Por qué?</p>
-<p data-inema-block="m5-3-t5-p2">Porque no intenta una transformación limpia:
+<p data-arckhe-block="m5-3-t5-p2">Porque no intenta una transformación limpia:
               <strong>potencia la atmósfera</strong>.<span class="sidenote-ref">5</span> Las partículas de sombra
               absorben la silueta humana. El humo oculta las proporciones cambiantes. El pelo que se disuelve se mezcla con la
               transición en el aire. La iluminación volumétrica define la forma de la nube de humo. El cuerpo parece
@@ -537,12 +568,12 @@ aquí las partículas hacen algo genial: <strong>esconden las imperfecciones med
               inyectan energía cinética y — lo más importante — guían la mirada lejos de la
               inestabilidad y hacia la atmósfera.</p>
 <h3 class="sub">El principio final</h3>
-<p data-inema-block="m5-3-t5-p3">Llévate de esta clase una frase que cambie cómo ves los VFX de IA: <em>en el
+<p data-arckhe-block="m5-3-t5-p3">Llévate de esta clase una frase que cambie cómo ves los VFX de IA: <em>en el
               cine con IA, las partículas no son decoración: son una herramienta funcional que sustituye CGI
               costoso y complejo por atmósfera y movimiento cinematográficos.</em> Resuelven el problema central del
               medio — la imperfección del modelo — no escondiéndola debajo de la alfombra, sino transformándola
               en lenguaje. El defecto se convierte en humo; el humo, en atmósfera; la atmósfera, en cine.</p>
-<p data-inema-block="m5-3-t5-p4">La tarea del instructor es la prueba perfecta: crea una escena de 10 segundos
+<p data-arckhe-block="m5-3-t5-p4">La tarea del instructor es la prueba perfecta: crea una escena de 10 segundos
               de transformación —de humano a humo, de metal a líquido, lo que quieras— integrando
               sistemas densos de partículas (brasas, polvo, bruma) y una fuerte contraluz, usando las partículas para
               ocultar los artefactos de morphing de la IA. El objetivo no es lograr una transformación perfecta, sino la <em>ilusión</em>
@@ -613,28 +644,28 @@ aquí las partículas hacen algo genial: <strong>esconden las imperfecciones med
 <section aria-label="Mi recorrido — progreso consolidado" class="journey">
 <div class="journey-top">
 <h2><span class="ico">❧</span> Mi recorrido</h2>
-<button class="journey-cta" data-inema-journey-open="" type="button">Abrir cuaderno →</button>
+<button class="journey-cta" data-arckhe-journey-open="" type="button">Abrir cuaderno →</button>
 </div>
 <div class="journey-body">
 <div class="jstat">
 <div class="k">En este módulo</div>
-<div class="v" data-inema-meter="modulo:5-3">
-<span data-inema-meter-frac=""><strong>0</strong> de 5</span> <span class="nm">secciones leídas</span>
-<div class="progress-line"><span class="progress-line__fill" data-inema-meter-fill=""></span></div>
+<div class="v" data-arckhe-meter="modulo:5-3">
+<span data-arckhe-meter-frac=""><strong>0</strong> de 5</span> <span class="nm">secciones leídas</span>
+<div class="progress-line"><span class="progress-line__fill" data-arckhe-meter-fill=""></span></div>
 </div>
 </div>
 <div class="jstat">
 <div class="k">En la ruta 5</div>
-<div class="v" data-inema-meter="trilha:5">
-<span data-inema-meter-frac=""><strong>0</strong> de 19</span> <span class="nm">temas</span>
-<div class="progress-line"><span class="progress-line__fill" data-inema-meter-fill=""></span></div>
+<div class="v" data-arckhe-meter="trilha:5">
+<span data-arckhe-meter-frac=""><strong>0</strong> de 19</span> <span class="nm">temas</span>
+<div class="progress-line"><span class="progress-line__fill" data-arckhe-meter-fill=""></span></div>
 </div>
 </div>
 <div class="jstat">
 <div class="k">En el curso</div>
-<div class="v" data-inema-meter="curso">
-<span data-inema-meter-frac=""><strong>0</strong> de 138</span> <span class="nm">recorrido</span>
-<div class="progress-line"><span class="progress-line__fill" data-inema-meter-fill=""></span></div>
+<div class="v" data-arckhe-meter="curso">
+<span data-arckhe-meter-frac=""><strong>0</strong> de 138</span> <span class="nm">recorrido</span>
+<div class="progress-line"><span class="progress-line__fill" data-arckhe-meter-fill=""></span></div>
 </div>
 </div>
 </div>
@@ -651,7 +682,7 @@ aquí las partículas hacen algo genial: <strong>esconden las imperfecciones med
 <!-- ============================= TRILHO DE MARGEM ============================= -->
 <aside aria-label="Margen: notas del autor, definiciones y tu panel de aprendizaje" class="margin-rail">
 <!-- ---- SECAO 1 ---- -->
-<aside data-inema-rail="modulo-5-3#topico-1"></aside>
+<aside data-arckhe-rail="modulo-5-3#topico-1"></aside>
 <aside class="sidenote" data-kind="definicao">
 <div class="tag">Definición</div>
 <b>Respiración del encuadre.</b> El micromovimiento ambiental —polvo, vapor, bruma— que existe
@@ -664,14 +695,14 @@ aquí las partículas hacen algo genial: <strong>esconden las imperfecciones med
           <div class="src-line">Bloque 5 · VFX &amp; Action</div>
 </aside>
 <!-- ---- SECAO 2 ---- -->
-<aside data-inema-rail="modulo-5-3#topico-2"></aside>
+<aside data-arckhe-rail="modulo-5-3#topico-2"></aside>
 <aside class="sidenote" data-kind="definicao">
 <div class="tag">Definición</div>
 <b>Sistema según el comportamiento.</b> Partículas generadas mediante reglas (emisor, velocidad, turbulencia,
           gravedad), no colocadas a mano. La imprevisibilidad procedimental es lo que crea el realismo.
         </aside>
 <!-- ---- SECAO 3 ---- -->
-<aside data-inema-rail="modulo-5-3#topico-3"></aside>
+<aside data-arckhe-rail="modulo-5-3#topico-3"></aside>
 <aside class="sidenote" data-kind="definicao">
 <div class="tag">Definición</div>
 <b>Abstracción transicional.</b> Cubrir una transformación inestable con atmósfera (humo, sombra,
@@ -684,7 +715,7 @@ aquí las partículas hacen algo genial: <strong>esconden las imperfecciones med
           para cubrir las limitaciones de la IA, en vez de luchar contra ellas.
         </aside>
 <!-- ---- SECAO 4 ---- -->
-<aside data-inema-rail="modulo-5-3#topico-4"></aside>
+<aside data-arckhe-rail="modulo-5-3#topico-4"></aside>
 <aside class="sidenote" data-kind="definicao">
 <div class="tag">Definición</div>
 <b>Integración volumétrica.</b> Deja que las partículas capten y dispersen la luz dentro del espacio 3D —
@@ -697,7 +728,7 @@ aquí las partículas hacen algo genial: <strong>esconden las imperfecciones med
           humo».
         </aside>
 <!-- ---- SECAO 5 ---- -->
-<aside data-inema-rail="modulo-5-3#topico-5"></aside>
+<aside data-arckhe-rail="modulo-5-3#topico-5"></aside>
 <aside class="sidenote" data-kind="fundo" style="margin-bottom:0">
 <div class="tag">Profundizando</div>
           En la transformación de mujer → gato, la partícula no es decorativa: sostiene la ilusión. El cuerpo se disuelve en
@@ -708,7 +739,7 @@ aquí las partículas hacen algo genial: <strong>esconden las imperfecciones med
 </main>
 <!-- COLOFAO -->
 <footer class="colophon">
-<span>ARCKHÉ · Cuaderno del estudiante</span>
+<span>Arckhé · Cuaderno del estudiante</span>
 <span class="pg">Módulo 5.3 — folio iii</span>
 <span>Compuesto en Spectral &amp; Source Serif 4</span>
 </footer>
@@ -718,8 +749,8 @@ aquí las partículas hacen algo genial: <strong>esconden las imperfecciones med
        =================================================================== -->
 <script src="../../../assets/learn.js"></script>
 <script>
-    if (window.INEMA && typeof window.INEMA.init === 'function') {
-      window.INEMA.init();
+    if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') {
+      window.ARCKHÉ.init();
     }
   </script>
 </body>

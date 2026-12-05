@@ -1,7 +1,38 @@
 <!DOCTYPE html>
 
 <html data-theme="papel" lang="en">
-<head>
+<head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <!-- 1) ANTI-FOUC — bloqueante, PRIMEIRO. REL = "." (raiz com assets/). -->
@@ -13,7 +44,7 @@
       function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
       var p = clone(DEF);
       try {
-        var raw = localStorage.getItem('inema.prefs');
+        var raw = localStorage.getItem('arckhe.prefs');
         if (raw) {
           var parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object') {
@@ -47,8 +78,8 @@
   })();
   </script>
 <!-- 2) Identidade do curso + manifesto -->
-<meta content="ai-filmaking-p1" name="inema-course"/>
-<script data-inema-manifest="" type="application/json">
+<meta content="ai-filmaking-p1" name="arckhe-course"/>
+<script data-arckhe-manifest="" type="application/json">
   {
     "course": "ai-filmaking-p1",
     "tracks": [
@@ -98,7 +129,7 @@
     ]
   }
   </script>
-<title>AI Filmmaking — Part 1 — think like a director before generating | INEMA</title>
+<title>AI Filmmaking — Part 1 — think like a director before generating | ARCKHÉ</title>
 <!-- 3) Fontes -->
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -122,9 +153,9 @@
     .cta-note { display: block; margin-top: var(--s3); font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.04em; color: var(--ink-faint); }
     .stand { margin: var(--s6) 0 0; padding-top: var(--s5); border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); }
     .stand .lbl { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.06em; color: var(--ink-faint); }
-    .stand [data-inema-meter] { display: inline-flex; align-items: center; gap: var(--s3); }
-    .stand [data-inema-meter-frac] { font-family: var(--mono); font-size: 0.78rem; color: var(--ink-soft); }
-    .stand [data-inema-meter-frac] strong { color: var(--ink); font-weight: 600; }
+    .stand [data-arckhe-meter] { display: inline-flex; align-items: center; gap: var(--s3); }
+    .stand [data-arckhe-meter-frac] { font-family: var(--mono); font-size: 0.78rem; color: var(--ink-soft); }
+    .stand [data-arckhe-meter-frac] strong { color: var(--ink); font-weight: 600; }
     .stand .progress-line { width: 120px; height: 3px; border-radius: 3px; background: var(--paper-deep, var(--border)); overflow: hidden; }
     .stand .progress-line__fill { display: block; height: 100%; width: 0%; background: var(--accent); transition: width 200ms ease; }
     .curriculo { margin-top: var(--s5); }
@@ -151,33 +182,33 @@
     @media (max-width: 1080px) { .stand .progress-line { width: 90px; } }
   </style>
 <link href="https://linnoff88-dev.github.io/arckhe-ai-filmaking-p1/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ai-filmaking-p1/en/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ai-filmaking-p1/es/" hreflang="es" rel="alternate"/></head>
-<body><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="./" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">EN</a><a href="../es/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<body><div class="arckhe-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="./" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#6C67BD">EN</a><a href="../es/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
 <a class="skip" href="#reading">Skip to content</a>
 <!-- READER BAR -->
 <div class="reader-bar">
 <div class="reader-inner">
-<a class="wordmark" href="./index.html">INEMA<span class="dot">.</span><span class="club">CLUB</span></a>
-<div class="reader-controls" data-inema-appearance="">
-<span class="rc-read"><span data-inema-meter="curso"><span data-inema-meter-frac=""><strong>0</strong> of 138</span></span> covered</span>
+<a class="wordmark" href="./index.html">ARCKHÉ<span class="dot">.</span><span class="club">CLUB</span></a>
+<div class="reader-controls" data-arckhe-appearance="">
+<span class="rc-read"><span data-arckhe-meter="curso"><span data-arckhe-meter-frac=""><strong>0</strong> of 138</span></span> covered</span>
 <div aria-label="Reading theme" class="rc-group" role="group">
-<button aria-pressed="true" class="rc-btn" data-inema-set-theme="papel" type="button">Role</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-theme="sepia" type="button">Sepia</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-theme="escuro" type="button">Dark</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-theme="papel" type="button">Role</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-theme="sepia" type="button">Sepia</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-theme="escuro" type="button">Dark</button>
 </div>
 <div aria-label="Reading source" class="rc-group" role="group">
-<button aria-pressed="true" class="rc-btn" data-inema-set-font="serif" type="button">Serif</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-font="sans" type="button">Sans</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-font="hyperlegible" title="Atkinson Hyperlegible—maximum legibility" type="button">Aa↹</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-font="serif" type="button">Serif</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-font="sans" type="button">Sans</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-font="hyperlegible" title="Atkinson Hyperlegible—maximum legibility" type="button">Aa↹</button>
 </div>
 <div aria-label="Text size" class="rc-group" role="group">
-<button aria-pressed="true" class="rc-btn" data-inema-set-fontscale="100" type="button">A</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-fontscale="112" type="button">A+</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-fontscale="125" type="button">A++</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-fontscale="100" type="button">A</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-fontscale="112" type="button">A+</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-fontscale="125" type="button">A++</button>
 </div>
 <div aria-label="Line width" class="rc-group" role="group">
-<button aria-pressed="false" class="rc-btn" data-inema-set-linewidth="62" type="button">Narrow</button>
-<button aria-pressed="true" class="rc-btn" data-inema-set-linewidth="66" type="button">Medium</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-linewidth="70" type="button">Wide</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-linewidth="62" type="button">Narrow</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-linewidth="66" type="button">Medium</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-linewidth="70" type="button">Wide</button>
 </div>
 </div>
 </div>
@@ -189,8 +220,8 @@
 <span class="sep">·</span>
 <span>7 tracks · 29 modules</span>
 <span class="sep">·</span>
-<button data-inema-journey-open="" type="button">
-        My journey <span class="inema-journey-badge" data-count="0" data-inema-journey-badge="">0</span>
+<button data-arckhe-journey-open="" type="button">
+        My journey <span class="arckhe-journey-badge" data-count="0" data-arckhe-journey-badge="">0</span>
 </button>
 </nav>
 </header>
@@ -211,23 +242,23 @@
 <span class="cta-note">No signup · opens directly · your progress stays only in your browser.</span>
 <div class="stand">
 <span class="lbl">Your journey</span>
-<span data-inema-meter="curso">
-<span data-inema-meter-frac=""><strong>0</strong> of 138</span> sections
-              <span class="progress-line"><span class="progress-line__fill" data-inema-meter-fill=""></span></span>
+<span data-arckhe-meter="curso">
+<span data-arckhe-meter-frac=""><strong>0</strong> of 138</span> sections
+              <span class="progress-line"><span class="progress-line__fill" data-arckhe-meter-fill=""></span></span>
 </span>
-<button data-inema-journey-open="" style="font-family:var(--mono);font-size:0.74rem;background:none;border:0;color:var(--accent);cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:2px;" type="button">continue where I left off</button>
+<button data-arckhe-journey-open="" style="font-family:var(--mono);font-size:0.74rem;background:none;border:0;color:var(--accent);cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:2px;" type="button">continue where I left off</button>
 </div>
 </header>
 <!-- O PORQUE -->
-<section data-inema-module="landing" data-inema-topic="modulo-landing#topico-porque" data-inema-track="1" id="topico-porque">
+<section data-arckhe-module="landing" data-arckhe-topic="modulo-landing#topico-porque" data-arckhe-track="1" id="topico-porque">
 <div class="section-mark"><span class="where">Why this exists</span><span>·</span><span>Read before the index</span></div>
 <h2 class="head"><span class="num">§</span>The “wow” isn’t the explosion — it’s the control of perception</h2>
 <div class="prose">
-<p class="lede" data-inema-block="landing-porque-p1">Most of what’s taught about AI video is a race to create
+<p class="lede" data-arckhe-block="landing-porque-p1">Most of what’s taught about AI video is a race to create
               effects: explosions, giant waves, destruction.<span class="sidenote-ref">1</span> But a scene's impact
               doesn't come from the effect — it comes from <em>control what the viewer sees, when they see it, from what distance, and at what pace</em>.
               AI amplifies what’s already there: if there’s structure, it amplifies the structure; if there’s chaos, it amplifies the chaos.</p>
-<p data-inema-block="landing-porque-p2">That’s why the course starts with the perceptual foundation — the three levels of
+<p data-arckhe-block="landing-porque-p2">That’s why the course starts with the perceptual foundation — the three levels of
               impact and the algorithm every strong scene follows — and only then moves on to the tools. They’re
               <em>seven tracks</em>: from the foundations of visual language to the real production pipeline with Seedance, Kling,
               Runway, Luma, and Freepik. No promises of shortcuts; just a clearer way to think about moving images.</p>
@@ -244,7 +275,7 @@
 </details>
 </section>
 <!-- INDICE -->
-<section data-inema-module="landing" data-inema-topic="modulo-landing#topico-indice" data-inema-track="1" id="topico-indice">
+<section data-arckhe-module="landing" data-arckhe-topic="modulo-landing#topico-indice" data-arckhe-track="1" id="topico-indice">
 <div class="section-mark"><span class="where">The index</span><span>·</span><span>7 tracks · 29 modules</span></div>
 <h2 class="head"><span class="num">§</span>What you will study — no benefit bullets</h2>
 <div class="curriculo">
@@ -321,7 +352,7 @@
 </article>
 <!-- MARGEM -->
 <aside aria-label="Margin: author notes and your learning dashboard" class="margin-rail">
-<aside data-inema-rail="modulo-landing#topico-porque"></aside>
+<aside data-arckhe-rail="modulo-landing#topico-porque"></aside>
 <aside class="sidenote" data-kind="definicao">
 <div class="tag">Definition</div>
 <b>Perception.</b> The “wow” happens when the brain briefly loses its ability to predict what comes
@@ -332,7 +363,7 @@
           Expensive scene vs. cheap scene: the expensive one has clear spatial geography, readable composition, depth, controlled lighting, and
           rhythm. Scale without clarity is noise; clarity with scale is epic.
         </aside>
-<aside data-inema-rail="modulo-landing#topico-indice"></aside>
+<aside data-arckhe-rail="modulo-landing#topico-indice"></aside>
 <aside class="sidenote" data-kind="definicao">
 <div class="tag">How to read</div>
 <b>Track</b> groups modules; <b>module</b> groups sections. Here there are 7 tracks, 29 modules, 138 sections. Read in
@@ -347,13 +378,13 @@
 </div>
 </main>
 <footer class="colophon">
-<span>ARCKHÉ · Student Notebook</span>
+<span>Arckhé · Student Notebook</span>
 <span class="pg">AI Filmmaking — Part 1 · landing page</span>
 <span>Set in Spectral &amp; Source Serif 4</span>
 </footer>
 <script src="../assets/learn.js"></script>
 <script>
-    if (window.INEMA && typeof window.INEMA.init === 'function') { window.INEMA.init(); }
+    if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') { window.ARCKHÉ.init(); }
   </script>
 </body>
 </html>

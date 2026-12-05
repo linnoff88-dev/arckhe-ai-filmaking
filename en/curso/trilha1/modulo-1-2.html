@@ -1,15 +1,46 @@
 <!DOCTYPE html>
 
 <html data-theme="papel" lang="en">
-<head>
+<head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <!-- ===================================================================
        1) ANTI-FOUC — script BLOQUEANTE, PRIMEIRO no <head>, ANTES das fontes
-          e do learn.css. Le inema.prefs (global, cross-curso) e aplica
+          e do learn.css. Le arckhe.prefs (global, cross-curso) e aplica
           data-theme + color-scheme + --measure/--leading/--fontscale +
           data-font/--font-disp/--font-body ANTES do primeiro paint.
-          try/catch total => default papel no erro (preserva a marca INEMA).
+          try/catch total => default papel no erro (preserva a marca ARCKHÉ).
           (REL = "../.." — caminho ate a pasta com assets/.)
        =================================================================== -->
 <script>
@@ -20,7 +51,7 @@
       function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
       var p = clone(DEF);
       try {
-        var raw = localStorage.getItem('inema.prefs');
+        var raw = localStorage.getItem('arckhe.prefs');
         if (raw) {
           var parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object') {
@@ -76,8 +107,8 @@
   })();
   </script>
 <!-- 2) Identidade do curso + manifesto (courseId estavel + estrutura completa) -->
-<meta content="ai-filmaking-p1" name="inema-course"/>
-<script data-inema-manifest="" type="application/json">
+<meta content="ai-filmaking-p1" name="arckhe-course"/>
+<script data-arckhe-manifest="" type="application/json">
   {
     "course": "ai-filmaking-p1",
     "tracks": [
@@ -135,34 +166,34 @@
 <!-- 4) Folha de estilos da camada de aprendizagem v3 (caminho RELATIVO) -->
 <link href="../../../assets/learn.css" rel="stylesheet"/>
 <link href="https://linnoff88-dev.github.io/arckhe-ai-filmaking-p1/curso/trilha1/modulo-1-2.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ai-filmaking-p1/en/curso/trilha1/modulo-1-2.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ai-filmaking-p1/es/curso/trilha1/modulo-1-2.html" hreflang="es" rel="alternate"/></head>
-<body><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha1/modulo-1-2.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="modulo-1-2.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">EN</a><a href="../../../es/curso/trilha1/modulo-1-2.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<body><div class="arckhe-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha1/modulo-1-2.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="modulo-1-2.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#6C67BD">EN</a><a href="../../../es/curso/trilha1/modulo-1-2.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
 <!-- SKIP LINK (primeiro focavel) -->
 <a class="skip" href="#reading">Skip to content</a>
 <!-- ===================== READER BAR — controles minimos ===================== -->
 <div class="reader-bar">
 <div class="reader-inner">
-<a class="wordmark" href="../../index.html">INEMA<span class="dot">.</span><span class="club">CLUB</span></a>
-<div class="reader-controls" data-inema-appearance="">
-<span class="rc-read"><span data-inema-meter="modulo:1-2"><span data-inema-meter-frac=""><strong>0</strong> of 5</span></span> read</span>
+<a class="wordmark" href="../../index.html">ARCKHÉ<span class="dot">.</span><span class="club">CLUB</span></a>
+<div class="reader-controls" data-arckhe-appearance="">
+<span class="rc-read"><span data-arckhe-meter="modulo:1-2"><span data-arckhe-meter-frac=""><strong>0</strong> of 5</span></span> read</span>
 <div aria-label="Reading theme" class="rc-group" role="group">
-<button aria-pressed="true" class="rc-btn" data-inema-set-theme="papel" type="button">Role</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-theme="sepia" type="button">Sepia</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-theme="escuro" type="button">Dark</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-theme="papel" type="button">Role</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-theme="sepia" type="button">Sepia</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-theme="escuro" type="button">Dark</button>
 </div>
 <div aria-label="Reading source" class="rc-group" role="group">
-<button aria-pressed="true" class="rc-btn" data-inema-set-font="serif" type="button">Serif</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-font="sans" type="button">Sans</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-font="hyperlegible" title="Atkinson Hyperlegible—maximum legibility" type="button">Aa↹</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-font="serif" type="button">Serif</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-font="sans" type="button">Sans</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-font="hyperlegible" title="Atkinson Hyperlegible—maximum legibility" type="button">Aa↹</button>
 </div>
 <div aria-label="Text size" class="rc-group" role="group">
-<button aria-pressed="true" class="rc-btn" data-inema-set-fontscale="100" type="button">A</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-fontscale="112" type="button">A+</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-fontscale="125" type="button">A++</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-fontscale="100" type="button">A</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-fontscale="112" type="button">A+</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-fontscale="125" type="button">A++</button>
 </div>
 <div aria-label="Line width" class="rc-group" role="group">
-<button aria-pressed="false" class="rc-btn" data-inema-set-linewidth="62" type="button">Narrow</button>
-<button aria-pressed="true" class="rc-btn" data-inema-set-linewidth="66" type="button">Medium</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-linewidth="70" type="button">Wide</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-linewidth="62" type="button">Narrow</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-linewidth="66" type="button">Medium</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-linewidth="70" type="button">Wide</button>
 </div>
 </div>
 </div>
@@ -176,10 +207,10 @@
 <span class="sep">·</span>
 <span>Module <b>1.2</b> / 4</span>
 <span class="sep">·</span>
-<span data-inema-section-counter="">Section 1 of 5</span>
+<span data-arckhe-section-counter="">Section 1 of 5</span>
 <span class="sep">·</span>
-<button data-inema-journey-open="" type="button">
-        My journey <span class="inema-journey-badge" data-count="0" data-inema-journey-badge="">0</span>
+<button data-arckhe-journey-open="" type="button">
+        My journey <span class="arckhe-journey-badge" data-count="0" data-arckhe-journey-badge="">0</span>
 </button>
 </nav>
 </header>
@@ -210,7 +241,7 @@
 </ul>
 </section>
 <!-- SUMARIO -->
-<nav aria-label="Module summary" class="toc" data-inema-toc="">
+<nav aria-label="Module summary" class="toc" data-arckhe-toc="">
 <p class="toc-head">Summary — five movements</p>
 <ol>
 <li class="current"><span class="dot-now"></span><span class="n">1</span>
@@ -222,26 +253,26 @@
 </ol>
 </nav>
 <!-- ============================= SECAO 1 ============================= -->
-<section data-inema-module="1-2" data-inema-topic="modulo-1-2#topico-1" data-inema-track="1" id="topico-1">
+<section data-arckhe-module="1-2" data-arckhe-topic="modulo-1-2#topico-1" data-arckhe-track="1" id="topico-1">
 <div class="section-mark">
 <span class="where">Section 1 of 5</span><span>·</span><span>Hierarchy</span>
 </div>
 <h2 class="head"><span class="num">1.</span>Composition is hierarchy, not decoration</h2>
 <div class="prose">
-<p class="lede dropcap" data-inema-block="m1-2-t1-p1">Composition is the <em>frame
+<p class="lede dropcap" data-arckhe-block="m1-2-t1-p1">Composition is the <em>frame
               architecture</em>.<span class="sidenote-ref">1</span> It’s not about arranging the elements beautifully—it’s about the
               intentional organization of the <em>visual weight</em> within the frame. Every professional shot
               contains three things: a dominant focal point, secondary elements that support it, and controlled
               negative space. When this hierarchy is clear, the viewer feels clarity and emotion. When it
               collapses, the image becomes noise — beautiful, perhaps, but without direction.</p>
-<p data-inema-block="m1-2-t1-p2">Visual weight is no mystery: it’s controlled by brightness and contrast,
+<p data-arckhe-block="m1-2-t1-p2">Visual weight is no mystery: it’s controlled by brightness and contrast,
               by size and scale, by movement, color dominance, and position in the frame. A bright spot
               against a dark background draws the eye; a large element weighs more than a small one; what moves beats
               what stands still. <strong>Strong composition controls attention</strong> — it creates the emotional tone,
               guides the narrative focus, and builds the scene's rhythm. Nothing in a professional frame is
               accidental: characters, objects, light, empty space, and movement are all placed with intention.</p>
 <h3 class="sub">A center of gravity, always</h3>
-<p data-inema-block="m1-2-t1-p3">The rule that organizes everything: each frame should have <em>one</em> dominant focal point, and everything else supports it, balances it, frames it, or contrasts with it. When two elements compete for equal weight, the eye hesitates — and hesitation is exactly what an amateur image feels like. Before generating or approving a frame, ask: <strong>if I looked for half a second, where would my eye go?</strong> If the answer is “I don’t know,” there’s no
+<p data-arckhe-block="m1-2-t1-p3">The rule that organizes everything: each frame should have <em>one</em> dominant focal point, and everything else supports it, balances it, frames it, or contrasts with it. When two elements compete for equal weight, the eye hesitates — and hesitation is exactly what an amateur image feels like. Before generating or approving a frame, ask: <strong>if I looked for half a second, where would my eye go?</strong> If the answer is “I don’t know,” there’s no
               hierarchy.</p>
 </div>
 <div class="predict">
@@ -299,21 +330,21 @@
 </details>
 </section>
 <!-- ============================= SECAO 2 ============================= -->
-<section data-inema-module="1-2" data-inema-topic="modulo-1-2#topico-2" data-inema-track="1" id="topico-2">
+<section data-arckhe-module="1-2" data-arckhe-topic="modulo-1-2#topico-2" data-arckhe-track="1" id="topico-2">
 <div class="section-mark">
 <span class="where">Section 2 of 5</span><span>·</span><span>Blocking</span>
 </div>
 <h2 class="head"><span class="num">2.</span>Blocking, eyeline, and the 180° rule</h2>
 <div class="prose">
-<p class="lede" data-inema-block="m1-2-t2-p1">Composition without blocking and cinematography. The <span class="dfn"><details class="dfn"><summary>blocking</summary><span class="body"><b>Blocking</b> is the position and movement of characters within the frame, in depth. It comes from theater: it is the choreography that defines who occupies which place and how that changes throughout the scene.</span></details></span>
+<p class="lede" data-arckhe-block="m1-2-t2-p1">Composition without blocking and cinematography. The <span class="dfn"><details class="dfn"><summary>blocking</summary><span class="body"><b>Blocking</b> is the position and movement of characters within the frame, in depth. It comes from theater: it is the choreography that defines who occupies which place and how that changes throughout the scene.</span></details></span>
               is what turns an image into cinema. It controls the characters’ positions in depth, shapes power dynamics through distance, creates tension through proximity, and maintains narrative clarity through spatial logic. The principles are simple: <strong>dominance</strong> is expressed through a higher position, greater presence, and central gravity; <strong>vulnerability</strong>, through a lower position, isolation, and distance.<span class="sidenote-ref">2</span></p>
-<p data-inema-block="m1-2-t2-p2">The golden rule of movement within the frame: it should always
+<p data-arckhe-block="m1-2-t2-p2">The golden rule of movement within the frame: it should always
               <em>change</em> something—the power, the emotion, the relationship. Movement that exists only to impress
               weakens the scene. If a character moves closer, the tension changes; if they move away, the relationship changes. When the
               movement changes nothing, it's noise—exactly the kind of “camera moving for no reason”
               that makes a shot feel gratuitous.</p>
 <h3 class="sub">The eyeline and the 180° rule</h3>
-<p data-inema-block="m1-2-t2-p3">Where the characters look defines the emotional relationships—the
+<p data-arckhe-block="m1-2-t2-p3">Where the characters look defines the emotional relationships—the
               <em>eyeline</em> is the invisible geometry of the scene, communicating conflict, intimacy, fear,
               control, and connection. One professional rule remains constant: <strong>the emotional story travels through the eyes before the dialogue.</strong> Once the directional relationship is established, the
               <em>axis of action</em> — the 180° rule: the camera should stay on one side of this axis to
@@ -346,7 +377,7 @@ break.</p>
 </svg>
 </figure>
 <div class="prose">
-<p data-inema-block="m1-2-t2-p4">When you write a scene prompt with more than one character, it’s worth spelling out these relationships—the generator follows explicit spatial instructions. The
+<p data-arckhe-block="m1-2-t2-p4">When you write a scene prompt with more than one character, it’s worth spelling out these relationships—the generator follows explicit spatial instructions. The
               prompt below describes power through blocking and keeps the axis consistent.</p>
 <div class="codeblock"><span class="c"># Blocking recipe — power and axis defined in the prompt</span>
 <span class="k">Scene:</span> a tense standoff between two characters in a dim warehouse.
@@ -373,25 +404,25 @@ rival frame-left, eyelines crossing.
 </details>
 </section>
 <!-- ============================= SECAO 3 ============================= -->
-<section data-inema-module="1-2" data-inema-topic="modulo-1-2#topico-3" data-inema-track="1" id="topico-3">
+<section data-arckhe-module="1-2" data-arckhe-topic="modulo-1-2#topico-3" data-arckhe-track="1" id="topico-3">
 <div class="section-mark">
 <span class="where">Section 3 of 5</span><span>·</span><span>Framing</span>
 </div>
 <h2 class="head"><span class="num">3.</span>Framing systems</h2>
 <div class="prose">
-<p class="lede" data-inema-block="m1-2-t3-p1">Composition systems aren't there for beauty—
+<p class="lede" data-arckhe-block="m1-2-t3-p1">Composition systems aren't there for beauty—
               they're there for <em>emotion</em>. Each one organizes the frame differently and, in doing so, creates a
               different feeling. Learning them gives you a vocabulary: instead of generating random images, you
               choose the structure that serves what the scene needs to make you feel.</p>
 <h3 class="sub">Five structures and what each one makes you feel</h3>
-<p data-inema-block="m1-2-t3-p2">A <strong>rule of thirds</strong> divides the frame into three horizontal and vertical bands
+<p data-arckhe-block="m1-2-t3-p2">A <strong>rule of thirds</strong> divides the frame into three horizontal and vertical bands
               and places the subject on a line or intersection; it avoids the static center
               and creates dynamic energy — a “living” balance, great for dialogue, landscapes, and
               emotional moments. A <strong>symmetry</strong> centers the subject and mirrors both sides: it creates
               stability, authority, and inevitability — the brain reads symmetry as order, and it often
               feels formal or oppressive, ideal for scenes of power and control. The <strong>diagonals</strong>
               introduce energy, instability, and transformation; express conflict and escalation — perfect for action and turning points.<span class="sidenote-ref">3</span></p>
-<p data-inema-block="m1-2-t3-p3">The <strong>guide lines</strong> — corridors, stairs,
+<p data-arckhe-block="m1-2-t3-p3">The <strong>guide lines</strong> — corridors, stairs,
 architecture, perspective — guide the eye to the subject without forcing attention, making it
 dominate naturally; they serve revelations, heroic framing, and narrative focus. It’s the
               <strong>negative space</strong> isn't empty darkness: a large dark or open area around a
@@ -432,7 +463,7 @@ dominate naturally; they serve revelations, heroic framing, and narrative focus.
 </svg>
 </figure>
 <div class="prose">
-<p data-inema-block="m1-2-t3-p4">The next track shows these systems controlled directly through
+<p data-arckhe-block="m1-2-t3-p4">The next track shows these systems controlled directly through
               image prompts — with examples like a colossal spaghetti monster or a backlit superhero,
               the text guides the rule of thirds, spatial depth, cinematic lighting, and atmosphere. For now,
               the benefit is already tangible: by naming the structure in the prompt, you stop generating random frames and start
@@ -451,22 +482,22 @@ dominate naturally; they serve revelations, heroic framing, and narrative focus.
 </div>
 </section>
 <!-- ============================= SECAO 4 ============================= -->
-<section data-inema-module="1-2" data-inema-topic="modulo-1-2#topico-4" data-inema-track="1" id="topico-4">
+<section data-arckhe-module="1-2" data-arckhe-topic="modulo-1-2#topico-4" data-arckhe-track="1" id="topico-4">
 <div class="section-mark">
 <span class="where">Section 4 of 5</span><span>·</span><span>Depth</span>
 </div>
 <h2 class="head"><span class="num">4.</span>Depth in three layers</h2>
 <div class="prose">
-<p class="lede" data-inema-block="m1-2-t4-p1">Cinema is a story in three dimensions. Flat frames
+<p class="lede" data-arckhe-block="m1-2-t4-p1">Cinema is a story in three dimensions. Flat frames
               look like “content”; layered frames look like cinema. Professional spatial design
               always uses depth, organized across three planes: the <strong>close-up</strong> pulls the
               viewer emotionally into the scene, the <strong>middle</strong> sustains the narrative action and
               the <strong>background</strong> of scale, world, and consequence. This layered structure is what creates
               realism and visual richness.</p>
-<p data-inema-block="m1-2-t4-p2">Depth <em>no</em> and background blur. It’s built through composition: overlapping shapes, perspective lines that recede, scale contrast between near and far, motivated light separation, atmospheric particles (fog, dust, rain), and movement on different layers — parallax.<span class="sidenote-ref">4</span> The blur alone doesn’t create depth; the <em>organization</em> creates. If the composition tells the viewer
+<p data-arckhe-block="m1-2-t4-p2">Depth <em>no</em> and background blur. It’s built through composition: overlapping shapes, perspective lines that recede, scale contrast between near and far, motivated light separation, atmospheric particles (fog, dust, rain), and movement on different layers — parallax.<span class="sidenote-ref">4</span> The blur alone doesn’t create depth; the <em>organization</em> creates. If the composition tells the viewer
               <em>what matters</em>, depth says <em>where he is</em>.</p>
 <h3 class="sub">Without one, the other fails</h3>
-<p data-inema-block="m1-2-t4-p3">Composition and depth are inseparable. Without composition,
+<p data-arckhe-block="m1-2-t4-p3">Composition and depth are inseparable. Without composition,
               depth becomes chaos—too many layers without hierarchy, just confusion. Without depth,
               composition feels weak—beautiful, but flat. A real cinematic image requires both:
               one to say where to look, the other to say where we are. Imagine a character alone on a bridge
@@ -509,19 +540,19 @@ dominate naturally; they serve revelations, heroic framing, and narrative focus.
 </details>
 </section>
 <!-- ============================= SECAO 5 ============================= -->
-<section data-inema-module="1-2" data-inema-topic="modulo-1-2#topico-5" data-inema-track="1" id="topico-5">
+<section data-arckhe-module="1-2" data-arckhe-topic="modulo-1-2#topico-5" data-arckhe-track="1" id="topico-5">
 <div class="section-mark">
 <span class="where">Section 5 of 5</span><span>·</span><span>Shots</span>
 </div>
 <h2 class="head"><span class="num">5.</span>The grammar of shots</h2>
 <div class="prose">
-<p class="lede" data-inema-block="m1-2-t5-p1">Cinema breathes through distance. A scene often flows from a wide shot to a medium shot, to a close-up, to a detail shot, and back to a wide shot—and each distance delivers something. The <strong>wide</strong> introduces the space and emotional context. The <strong>medium</strong>
+<p class="lede" data-arckhe-block="m1-2-t5-p1">Cinema breathes through distance. A scene often flows from a wide shot to a medium shot, to a close-up, to a detail shot, and back to a wide shot—and each distance delivers something. The <strong>wide</strong> introduces the space and emotional context. The <strong>medium</strong>
               reveals the interaction and progression. The <strong>close-up</strong> delivers the inner emotion. The
               <strong>detail</strong> emphasizes the meaning. Returning to the wide shot shows the consequence. In cinema, distance equals emotional intensity: the closer, the more intense.</p>
-<p data-inema-block="m1-2-t5-p2">Hence a rule that prevents the beginner’s most common mistake:
+<p data-arckhe-block="m1-2-t5-p2">Hence a rule that prevents the beginner’s most common mistake:
               <strong>close-ups need to be earned by the story, not used as decoration.</strong> Moving the camera closer only makes sense if the emotional intensity actually increases; an unearned close-up spends the deck’s strongest card for no reason. Each shot should add information or feeling—if it adds neither, it shouldn’t exist. And throughout the sequence, spatial clarity must remain intact: the audience should never lose track of where they are.<span class="sidenote-ref">5</span></p>
 <h3 class="sub">When everything aligns</h3>
-<p data-inema-block="m1-2-t5-p3">When composition, blocking, lighting, and lens psychology align, the
+<p data-arckhe-block="m1-2-t5-p3">When composition, blocking, lighting, and lens psychology align, the
               audience doesn’t just <em>see</em> the scene—he <em>feels</em>. Beautiful frames don’t create cinema;
               spatial storytelling does. The final test for any frame is still the same three questions:
               in an instant, where should the viewer look, what should they feel, where are they in space? If the
@@ -558,7 +589,7 @@ dominate naturally; they serve revelations, heroic framing, and narrative focus.
 </svg>
 </figure>
 <div class="prose">
-<p data-inema-block="m1-2-t5-p4">Capture the module in one sentence: <em>composition tells you where to look,
+<p data-arckhe-block="m1-2-t5-p4">Capture the module in one sentence: <em>composition tells you where to look,
               depth tells you where you are, and shot distance tells you how much to feel—together, they form the
               spatial grammar of cinema.</em> Now you have the mindset (1.1) and the understanding of space (1.2). The
               next lesson leaves theory behind and gets hands-on: producing a complete scene, from the script to the final
@@ -598,28 +629,28 @@ dominate naturally; they serve revelations, heroic framing, and narrative focus.
 <section aria-label="My journey — consolidated progress" class="journey">
 <div class="journey-top">
 <h2><span class="ico">❧</span> My journey</h2>
-<button class="journey-cta" data-inema-journey-open="" type="button">Open notebook →</button>
+<button class="journey-cta" data-arckhe-journey-open="" type="button">Open notebook →</button>
 </div>
 <div class="journey-body">
 <div class="jstat">
 <div class="k">In this module</div>
-<div class="v" data-inema-meter="modulo:1-2">
-<span data-inema-meter-frac=""><strong>0</strong> of 5</span> <span class="nm">sections read</span>
-<div class="progress-line"><span class="progress-line__fill" data-inema-meter-fill=""></span></div>
+<div class="v" data-arckhe-meter="modulo:1-2">
+<span data-arckhe-meter-frac=""><strong>0</strong> of 5</span> <span class="nm">sections read</span>
+<div class="progress-line"><span class="progress-line__fill" data-arckhe-meter-fill=""></span></div>
 </div>
 </div>
 <div class="jstat">
 <div class="k">In track 1</div>
-<div class="v" data-inema-meter="trilha:1">
-<span data-inema-meter-frac=""><strong>0</strong> of 19</span> <span class="nm">topics</span>
-<div class="progress-line"><span class="progress-line__fill" data-inema-meter-fill=""></span></div>
+<div class="v" data-arckhe-meter="trilha:1">
+<span data-arckhe-meter-frac=""><strong>0</strong> of 19</span> <span class="nm">topics</span>
+<div class="progress-line"><span class="progress-line__fill" data-arckhe-meter-fill=""></span></div>
 </div>
 </div>
 <div class="jstat">
 <div class="k">In the course</div>
-<div class="v" data-inema-meter="curso">
-<span data-inema-meter-frac=""><strong>0</strong> of 138</span> <span class="nm">covered</span>
-<div class="progress-line"><span class="progress-line__fill" data-inema-meter-fill=""></span></div>
+<div class="v" data-arckhe-meter="curso">
+<span data-arckhe-meter-frac=""><strong>0</strong> of 138</span> <span class="nm">covered</span>
+<div class="progress-line"><span class="progress-line__fill" data-arckhe-meter-fill=""></span></div>
 </div>
 </div>
 </div>
@@ -636,7 +667,7 @@ dominate naturally; they serve revelations, heroic framing, and narrative focus.
 <!-- ============================= TRILHO DE MARGEM ============================= -->
 <aside aria-label="Margin: author notes, definitions, and your learning dashboard" class="margin-rail">
 <!-- ---- SECAO 1 ---- -->
-<aside data-inema-rail="modulo-1-2#topico-1"></aside>
+<aside data-arckhe-rail="modulo-1-2#topico-1"></aside>
 <aside class="sidenote" data-kind="definicao">
 <div class="tag">Definition</div>
 <b>Visual weight.</b> The force with which an element draws the eye, based on brightness, contrast, size,
@@ -647,7 +678,7 @@ dominate naturally; they serve revelations, heroic framing, and narrative focus.
           Lesson 1 of the Light block — “Cinematic Spatial Control.” Premise: <i>every professional frame answers, in an instant, where we look, what we feel, and where we are in space</i>.
         </aside>
 <!-- ---- SECAO 2 ---- -->
-<aside data-inema-rail="modulo-1-2#topico-2"></aside>
+<aside data-arckhe-rail="modulo-1-2#topico-2"></aside>
 <aside class="sidenote" data-kind="definicao">
 <div class="tag">Definition</div>
 <b>Eyeline.</b> The invisible geometry formed by where the characters look. It carries conflict,
@@ -659,7 +690,7 @@ dominate naturally; they serve revelations, heroic framing, and narrative focus.
           isolation + distance. Power becomes geometry—and blocking is what writes it into the frame.
         </aside>
 <!-- ---- SECAO 3 ---- -->
-<aside data-inema-rail="modulo-1-2#topico-3"></aside>
+<aside data-arckhe-rail="modulo-1-2#topico-3"></aside>
 <aside class="sidenote" data-kind="definicao">
 <div class="tag">Definition</div>
 <b>Negative space.</b> Empty or dark space around the subject. It’s not “leftover space”: it communicates
@@ -671,7 +702,7 @@ dominate naturally; they serve revelations, heroic framing, and narrative focus.
           leading lines = reveal; emptiness = isolation. Choose the feeling, not the beauty.
         </aside>
 <!-- ---- SECAO 4 ---- -->
-<aside data-inema-rail="modulo-1-2#topico-4"></aside>
+<aside data-arckhe-rail="modulo-1-2#topico-4"></aside>
 <aside class="sidenote" data-kind="definicao">
 <div class="tag">Definition</div>
 <b>Parallax.</b> Layers at different depths that move at different speeds when the
@@ -683,7 +714,7 @@ dominate naturally; they serve revelations, heroic framing, and narrative focus.
           vulnerability. The choice responds to a motivation in the scene, never to chance.
         </aside>
 <!-- ---- SECAO 5 ---- -->
-<aside data-inema-rail="modulo-1-2#topico-5"></aside>
+<aside data-arckhe-rail="modulo-1-2#topico-5"></aside>
 <aside class="sidenote" data-kind="definicao">
 <div class="tag">Definition</div>
 <b>Shot grammar.</b> The sequence wide → medium → close-up → detail → wide. Each
@@ -699,7 +730,7 @@ dominate naturally; they serve revelations, heroic framing, and narrative focus.
 </main>
 <!-- COLOFAO -->
 <footer class="colophon">
-<span>ARCKHÉ · Student Notebook</span>
+<span>Arckhé · Student Notebook</span>
 <span class="pg">Module 1.2 — folio ii</span>
 <span>Set in Spectral &amp; Source Serif 4</span>
 </footer>
@@ -709,8 +740,8 @@ dominate naturally; they serve revelations, heroic framing, and narrative focus.
        =================================================================== -->
 <script src="../../../assets/learn.js"></script>
 <script>
-    if (window.INEMA && typeof window.INEMA.init === 'function') {
-      window.INEMA.init();
+    if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') {
+      window.ARCKHÉ.init();
     }
   </script>
 </body>

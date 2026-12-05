@@ -1,15 +1,46 @@
 <!DOCTYPE html>
 
 <html data-theme="papel" lang="pt-BR">
-<head>
+<head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <!-- ===================================================================
        1) ANTI-FOUC — script BLOQUEANTE, PRIMEIRO no <head>, ANTES das fontes
-          e do learn.css. Le inema.prefs (global, cross-curso) e aplica
+          e do learn.css. Le arckhe.prefs (global, cross-curso) e aplica
           data-theme + color-scheme + --measure/--leading/--fontscale +
           data-font/--font-disp/--font-body ANTES do primeiro paint.
-          try/catch total => default papel no erro (preserva a marca INEMA).
+          try/catch total => default papel no erro (preserva a marca ARCKHÉ).
           (REL = "../.." — caminho ate a pasta com assets/.)
        =================================================================== -->
 <script>
@@ -20,7 +51,7 @@
       function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
       var p = clone(DEF);
       try {
-        var raw = localStorage.getItem('inema.prefs');
+        var raw = localStorage.getItem('arckhe.prefs');
         if (raw) {
           var parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object') {
@@ -76,8 +107,8 @@
   })();
   </script>
 <!-- 2) Identidade do curso + manifesto (courseId estavel + estrutura completa) -->
-<meta content="ai-filmaking-p1" name="inema-course"/>
-<script data-inema-manifest="" type="application/json">
+<meta content="ai-filmaking-p1" name="arckhe-course"/>
+<script data-arckhe-manifest="" type="application/json">
   {
     "course": "ai-filmaking-p1",
     "tracks": [
@@ -135,34 +166,34 @@
 <!-- 4) Folha de estilos da camada de aprendizagem v3 (caminho RELATIVO) -->
 <link href="../../assets/learn.css" rel="stylesheet"/>
 <link href="https://linnoff88-dev.github.io/arckhe-ai-filmaking-p1/curso/trilha7/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ai-filmaking-p1/en/curso/trilha7/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ai-filmaking-p1/es/curso/trilha7/" hreflang="es" rel="alternate"/></head>
-<body><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="./" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="../../en/curso/trilha7/" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha7/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<body><div class="arckhe-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="./" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#6C67BD">PT</a><a href="../../en/curso/trilha7/" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha7/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
 <!-- SKIP LINK (primeiro focavel) -->
 <a class="skip" href="#reading">Pular para o conteudo</a>
 <!-- ===================== READER BAR — controles minimos ===================== -->
 <div class="reader-bar">
 <div class="reader-inner">
-<a class="wordmark" href="../../index.html">INEMA<span class="dot">.</span><span class="club">CLUB</span></a>
-<div class="reader-controls" data-inema-appearance="">
-<span class="rc-read"><span data-inema-meter="trilha:7"><span data-inema-meter-frac=""><strong>0</strong> de 19</span></span> lidas</span>
+<a class="wordmark" href="../../index.html">ARCKHÉ<span class="dot">.</span><span class="club">CLUB</span></a>
+<div class="reader-controls" data-arckhe-appearance="">
+<span class="rc-read"><span data-arckhe-meter="trilha:7"><span data-arckhe-meter-frac=""><strong>0</strong> de 19</span></span> lidas</span>
 <div aria-label="Tema de leitura" class="rc-group" role="group">
-<button aria-pressed="true" class="rc-btn" data-inema-set-theme="papel" type="button">Papel</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-theme="sepia" type="button">Sepia</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-theme="escuro" type="button">Escuro</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-theme="papel" type="button">Papel</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-theme="sepia" type="button">Sepia</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-theme="escuro" type="button">Escuro</button>
 </div>
 <div aria-label="Fonte de leitura" class="rc-group" role="group">
-<button aria-pressed="true" class="rc-btn" data-inema-set-font="serif" type="button">Serif</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-font="sans" type="button">Sans</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-font="hyperlegible" title="Atkinson Hyperlegible — legibilidade maxima" type="button">Aa↹</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-font="serif" type="button">Serif</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-font="sans" type="button">Sans</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-font="hyperlegible" title="Atkinson Hyperlegible — legibilidade maxima" type="button">Aa↹</button>
 </div>
 <div aria-label="Tamanho do texto" class="rc-group" role="group">
-<button aria-pressed="true" class="rc-btn" data-inema-set-fontscale="100" type="button">A</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-fontscale="112" type="button">A+</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-fontscale="125" type="button">A++</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-fontscale="100" type="button">A</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-fontscale="112" type="button">A+</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-fontscale="125" type="button">A++</button>
 </div>
 <div aria-label="Largura da linha" class="rc-group" role="group">
-<button aria-pressed="false" class="rc-btn" data-inema-set-linewidth="62" type="button">Estreito</button>
-<button aria-pressed="true" class="rc-btn" data-inema-set-linewidth="66" type="button">Medio</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-linewidth="70" type="button">Largo</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-linewidth="62" type="button">Estreito</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-linewidth="66" type="button">Medio</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-linewidth="70" type="button">Largo</button>
 </div>
 </div>
 </div>
@@ -176,8 +207,8 @@
 <span class="sep">·</span>
 <span>Indice da trilha</span>
 <span class="sep">·</span>
-<button data-inema-journey-open="" type="button">
-        Minha jornada <span class="inema-journey-badge" data-count="0" data-inema-journey-badge="">0</span>
+<button data-arckhe-journey-open="" type="button">
+        Minha jornada <span class="arckhe-journey-badge" data-count="0" data-arckhe-journey-badge="">0</span>
 </button>
 </nav>
 </header>
@@ -193,14 +224,14 @@
           da historia que fica: nao a beleza do plano, mas a <em>mudanca emocional</em> — e como encadear
           planos numa sequencia que respira, avanca e fecha com sentido.</p>
 <!-- marcador de progresso discreto da trilha: "N de M" + 1 filete fino -->
-<p class="read-meta" data-inema-meter="trilha:7">
-<span class="here" data-inema-meter-frac=""><strong>0</strong> de 19</span>
+<p class="read-meta" data-arckhe-meter="trilha:7">
+<span class="here" data-arckhe-meter-frac=""><strong>0</strong> de 19</span>
 <span>secoes lidas nesta trilha</span>
-<span class="progress-line"><span class="progress-line__fill" data-inema-meter-fill=""></span></span>
+<span class="progress-line"><span class="progress-line__fill" data-arckhe-meter-fill=""></span></span>
 </p>
 <!-- o "porque" da trilha -->
 <div class="prose">
-<p class="lede" data-inema-block="t7-porque-p1">Chegamos ao fim do curso, e ao seu nucleo. Tudo o que
+<p class="lede" data-arckhe-block="t7-porque-p1">Chegamos ao fim do curso, e ao seu nucleo. Tudo o que
             voce instalou ate aqui — luz, composicao, pipeline, linguagem de camera, VFX, atuacao —
             servia para uma coisa: <em>contar</em>. Mas a maior parte dos videos de IA falha exatamente neste
             ponto. Eles abrem com luz dramatica e movimento bonito, e em segundos ficam esqueciveis, porque nada
@@ -216,76 +247,76 @@
 <!-- ===================== CURRICULO COMO INDICE REAL ===================== -->
 <p class="toc-head" style="margin-top:var(--s7)">O percurso — quatro modulos, na ordem</p>
 <!-- ---- ENTRADA / MODULO 7.1 ---- -->
-<section data-inema-module="7-1" data-inema-topic="modulo-7-1#indice" data-inema-track="7" id="topico-1">
+<section data-arckhe-module="7-1" data-arckhe-topic="modulo-7-1#indice" data-arckhe-track="7" id="topico-1">
 <div class="section-mark">
 <span class="where">Modulo 7.1</span><span>·</span><span>4 secoes · ~15 min</span>
 </div>
 <h2 class="head"><span class="num">7.1</span>Narrativa Visual</h2>
 <div class="prose">
-<p data-inema-block="t7-m7-1-p1">A tese da trilha. Por que tantos videos de IA impressionam por tres
+<p data-arckhe-block="t7-m7-1-p1">A tese da trilha. Por que tantos videos de IA impressionam por tres
               segundos e somem da memoria: porque mostram, mas nao mudam. Voce vai entender que historia visual e
               <em>mudanca emocional</em> — que uma cena deveria fazer sentido sem dialogo — e vai
               percorrer, plano a plano, um arco de cinco cenas dentro do Kling: estabelecer o mundo, introduzir
               o conflito, escalar a pressao, abrir espaco para a emocao e fechar com sentido. Aprende tambem as
               regras que o instrutor martela: clareza cria emocao, uma acao forte por cena, traga a camera para
               perto quando o rosto importa, e prompte intencao em vez de estetica vazia.</p>
-<p data-inema-block="t7-m7-1-p2">
+<p data-arckhe-block="t7-m7-1-p2">
 <a class="entry-link" href="modulo-7-1.html">Ler o Modulo 7.1 →</a>
 </p>
 </div>
 </section>
 <!-- ---- ENTRADA / MODULO 7.2 ---- -->
-<section data-inema-module="7-2" data-inema-topic="modulo-7-2#indice" data-inema-track="7" id="topico-2">
+<section data-arckhe-module="7-2" data-arckhe-topic="modulo-7-2#indice" data-arckhe-track="7" id="topico-2">
 <div class="section-mark">
 <span class="where">Modulo 7.2</span><span>·</span><span>5 secoes · ~17 min</span>
 </div>
 <h2 class="head"><span class="num">7.2</span>Proposito da Cena</h2>
 <div class="prose">
-<p data-inema-block="t7-m7-2-p1">O zoom da cena unica. Toda cena precisa justificar a propria
+<p data-arckhe-block="t7-m7-2-p1">O zoom da cena unica. Toda cena precisa justificar a propria
               existencia — se voce a remove e nada na historia muda, ela nao deveria estar ali. Voce vai
               trabalhar a formula que faz uma cena funcionar: <em>proposito → objetivo → conflito
               → mudanca emocional</em>. Cada peca ganha sua secao: por que a cena existe, o que o personagem
               quer agora, o que torna o sucesso dificil (conflito externo e interno) e o que se desloca
               emocionalmente entre a primeira e a ultima imagem. Fecha com o teste definitivo: tire o dialogo
               — da para sentir a mudanca so pela acao?</p>
-<p data-inema-block="t7-m7-2-p2">
+<p data-arckhe-block="t7-m7-2-p2">
 <a class="entry-link" href="modulo-7-2.html">Ler o Modulo 7.2 →</a>
 </p>
 </div>
 </section>
 <!-- ---- ENTRADA / MODULO 7.3 ---- -->
-<section data-inema-module="7-3" data-inema-topic="modulo-7-3#indice" data-inema-track="7" id="topico-3">
+<section data-arckhe-module="7-3" data-arckhe-topic="modulo-7-3#indice" data-arckhe-track="7" id="topico-3">
 <div class="section-mark">
 <span class="where">Modulo 7.3</span><span>·</span><span>5 secoes · ~17 min</span>
 </div>
 <h2 class="head"><span class="num">7.3</span>Construindo Sequencias Cinematograficas</h2>
 <div class="prose">
-<p data-inema-block="t7-m7-3-p1">Da cena unica para o encadeamento. Cinema nao e um bom plano: e
+<p data-arckhe-block="t7-m7-3-p1">Da cena unica para o encadeamento. Cinema nao e um bom plano: e
               <em>progressao</em>. A maioria dos videos de IA sofre do mesmo mal — cada plano e bonito, mas
               nao ha tecido ligando um ao outro. Voce vai aprender a pergunta que o diretor faz antes de gerar
               qualquer plano (“que emocao o publico deve sentir <em>agora</em>?”) e a formula de seis
               tempos — <em>estabelecer, conectar, perturbar, reagir, revelar, escapar</em> — em que a
               linguagem de camera evolui junto com a emocao. Cobre a regra da reacao antes da revelacao,
               transicoes que costuram, ritmo e continuidade.</p>
-<p data-inema-block="t7-m7-3-p2">
+<p data-arckhe-block="t7-m7-3-p2">
 <a class="entry-link" href="modulo-7-3.html">Ler o Modulo 7.3 →</a>
 </p>
 </div>
 </section>
 <!-- ---- ENTRADA / MODULO 7.4 ---- -->
-<section data-inema-module="7-4" data-inema-topic="modulo-7-4#indice" data-inema-track="7" id="topico-4">
+<section data-arckhe-module="7-4" data-arckhe-topic="modulo-7-4#indice" data-arckhe-track="7" id="topico-4">
 <div class="section-mark">
 <span class="where">Modulo 7.4</span><span>·</span><span>5 secoes · ~18 min</span>
 </div>
 <h2 class="head"><span class="num">7.4</span>A Arte da Sequencia Cinematografica</h2>
 <div class="prose">
-<p data-inema-block="t7-m7-4-p1">O fecho do curso. Aqui tudo se junta: ritmo, continuidade e intencao
+<p data-arckhe-block="t7-m7-4-p1">O fecho do curso. Aqui tudo se junta: ritmo, continuidade e intencao
               deixam de ser conceitos soltos e viram uma <em>sequencia inteira</em>, do primeiro plano ao ultimo.
               Voce vai consolidar a formula em um metodo de trabalho repetivel, planejar a sequencia inteira antes
               de gerar um unico plano, manter o personagem e a luz consistentes entre clipes, controlar o ritmo na
               montagem e tomar a decisao final — quando a sequencia esta pronta. Este modulo costura de volta
               tudo o que o curso ensinou e te entrega como diretor, nao como gerador de imagens.</p>
-<p data-inema-block="t7-m7-4-p2">
+<p data-arckhe-block="t7-m7-4-p2">
 <a class="entry-link" href="modulo-7-4.html">Ler o Modulo 7.4 →</a>
 </p>
 </div>
@@ -321,7 +352,7 @@
 <!-- ============================= TRILHO DE MARGEM ============================= -->
 <aside aria-label="Margem: notas de autor e seu painel de aprendizado" class="margin-rail">
 <!-- ---- MODULO 7.1 ---- -->
-<aside data-inema-rail="modulo-7-1#indice"></aside>
+<aside data-arckhe-rail="modulo-7-1#indice"></aside>
 <aside class="sidenote" data-kind="definicao">
 <div class="tag">Definicao</div>
 <b>Historia visual.</b> A mudanca emocional que uma imagem em movimento produz. Se nada muda
@@ -333,21 +364,21 @@
           <i>sequencia</i> (encadeamento) e 7.4 <i>amarra</i> a sequencia inteira como obra.
         </aside>
 <!-- ---- MODULO 7.2 ---- -->
-<aside data-inema-rail="modulo-7-2#indice"></aside>
+<aside data-arckhe-rail="modulo-7-2#indice"></aside>
 <aside class="sidenote" data-kind="definicao">
 <div class="tag">Definicao</div>
 <b>Proposito da cena.</b> O trabalho especifico que uma cena faz na historia: mover a trama, construir
           emocao, aumentar a tensao ou revelar carater. Sem esse trabalho, a cena e descartavel.
         </aside>
 <!-- ---- MODULO 7.3 ---- -->
-<aside data-inema-rail="modulo-7-3#indice"></aside>
+<aside data-arckhe-rail="modulo-7-3#indice"></aside>
 <aside class="sidenote" data-kind="fonte">
 <div class="tag">Fonte</div>
           A formula de seis tempos — estabelecer, conectar, perturbar, reagir, revelar, escapar — e
           a espinha das licoes 21 e 22 do programa <i>AI Filmmaking</i>, demonstrada para gerar sequencias no Kling.
         </aside>
 <!-- ---- MODULO 7.4 ---- -->
-<aside data-inema-rail="modulo-7-4#indice"></aside>
+<aside data-arckhe-rail="modulo-7-4#indice"></aside>
 <aside class="sidenote" data-kind="fundo" style="margin-bottom:0">
 <div class="tag">Indo mais fundo</div>
           A regra de ouro do fecho: <i>planeje a sequencia inteira antes de gerar o primeiro plano</i>. Gerar
@@ -358,7 +389,7 @@
 </main>
 <!-- COLOFAO -->
 <footer class="colophon">
-<span>ARCKHÉ · Caderno do aluno</span>
+<span>Arckhé · Caderno do aluno</span>
 <span class="pg">Trilha 7 — indice</span>
 <span>Composto em Spectral &amp; Source Serif 4</span>
 </footer>
@@ -368,8 +399,8 @@
        =================================================================== -->
 <script src="../../assets/learn.js"></script>
 <script>
-    if (window.INEMA && typeof window.INEMA.init === 'function') {
-      window.INEMA.init();
+    if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') {
+      window.ARCKHÉ.init();
     }
   </script>
 </body>

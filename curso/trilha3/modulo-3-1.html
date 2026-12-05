@@ -1,15 +1,46 @@
 <!DOCTYPE html>
 
 <html data-theme="papel" lang="pt-BR">
-<head>
+<head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <!-- ===================================================================
        1) ANTI-FOUC — script BLOQUEANTE, PRIMEIRO no <head>, ANTES das fontes
-          e do learn.css. Le inema.prefs (global, cross-curso) e aplica
+          e do learn.css. Le arckhe.prefs (global, cross-curso) e aplica
           data-theme + color-scheme + --measure/--leading/--fontscale +
           data-font/--font-disp/--font-body ANTES do primeiro paint.
-          try/catch total => default papel no erro (preserva a marca INEMA).
+          try/catch total => default papel no erro (preserva a marca ARCKHÉ).
           (REL = "../.." — caminho ate a pasta com assets/.)
        =================================================================== -->
 <script>
@@ -20,7 +51,7 @@
       function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
       var p = clone(DEF);
       try {
-        var raw = localStorage.getItem('inema.prefs');
+        var raw = localStorage.getItem('arckhe.prefs');
         if (raw) {
           var parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object') {
@@ -76,8 +107,8 @@
   })();
   </script>
 <!-- 2) Identidade do curso + manifesto (courseId estavel + estrutura completa) -->
-<meta content="ai-filmaking-p1" name="inema-course"/>
-<script data-inema-manifest="" type="application/json">
+<meta content="ai-filmaking-p1" name="arckhe-course"/>
+<script data-arckhe-manifest="" type="application/json">
   {
     "course": "ai-filmaking-p1",
     "tracks": [
@@ -135,34 +166,34 @@
 <!-- 4) Folha de estilos da camada de aprendizagem v3 (caminho RELATIVO) -->
 <link href="../../assets/learn.css" rel="stylesheet"/>
 <link href="https://linnoff88-dev.github.io/arckhe-ai-filmaking-p1/curso/trilha3/modulo-3-1.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ai-filmaking-p1/en/curso/trilha3/modulo-3-1.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ai-filmaking-p1/es/curso/trilha3/modulo-3-1.html" hreflang="es" rel="alternate"/></head>
-<body><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-3-1.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="../../en/curso/trilha3/modulo-3-1.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha3/modulo-3-1.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<body><div class="arckhe-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-3-1.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#6C67BD">PT</a><a href="../../en/curso/trilha3/modulo-3-1.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha3/modulo-3-1.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
 <!-- SKIP LINK (primeiro focavel) -->
 <a class="skip" href="#reading">Pular para o conteudo</a>
 <!-- ===================== READER BAR — controles minimos ===================== -->
 <div class="reader-bar">
 <div class="reader-inner">
-<a class="wordmark" href="../../index.html">INEMA<span class="dot">.</span><span class="club">CLUB</span></a>
-<div class="reader-controls" data-inema-appearance="">
-<span class="rc-read"><span data-inema-meter="modulo:3-1"><span data-inema-meter-frac=""><strong>0</strong> de 4</span></span> lidas</span>
+<a class="wordmark" href="../../index.html">ARCKHÉ<span class="dot">.</span><span class="club">CLUB</span></a>
+<div class="reader-controls" data-arckhe-appearance="">
+<span class="rc-read"><span data-arckhe-meter="modulo:3-1"><span data-arckhe-meter-frac=""><strong>0</strong> de 4</span></span> lidas</span>
 <div aria-label="Tema de leitura" class="rc-group" role="group">
-<button aria-pressed="true" class="rc-btn" data-inema-set-theme="papel" type="button">Papel</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-theme="sepia" type="button">Sepia</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-theme="escuro" type="button">Escuro</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-theme="papel" type="button">Papel</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-theme="sepia" type="button">Sepia</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-theme="escuro" type="button">Escuro</button>
 </div>
 <div aria-label="Fonte de leitura" class="rc-group" role="group">
-<button aria-pressed="true" class="rc-btn" data-inema-set-font="serif" type="button">Serif</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-font="sans" type="button">Sans</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-font="hyperlegible" title="Atkinson Hyperlegible — legibilidade maxima" type="button">Aa↹</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-font="serif" type="button">Serif</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-font="sans" type="button">Sans</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-font="hyperlegible" title="Atkinson Hyperlegible — legibilidade maxima" type="button">Aa↹</button>
 </div>
 <div aria-label="Tamanho do texto" class="rc-group" role="group">
-<button aria-pressed="true" class="rc-btn" data-inema-set-fontscale="100" type="button">A</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-fontscale="112" type="button">A+</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-fontscale="125" type="button">A++</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-fontscale="100" type="button">A</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-fontscale="112" type="button">A+</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-fontscale="125" type="button">A++</button>
 </div>
 <div aria-label="Largura da linha" class="rc-group" role="group">
-<button aria-pressed="false" class="rc-btn" data-inema-set-linewidth="62" type="button">Estreito</button>
-<button aria-pressed="true" class="rc-btn" data-inema-set-linewidth="66" type="button">Medio</button>
-<button aria-pressed="false" class="rc-btn" data-inema-set-linewidth="70" type="button">Largo</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-linewidth="62" type="button">Estreito</button>
+<button aria-pressed="true" class="rc-btn" data-arckhe-set-linewidth="66" type="button">Medio</button>
+<button aria-pressed="false" class="rc-btn" data-arckhe-set-linewidth="70" type="button">Largo</button>
 </div>
 </div>
 </div>
@@ -176,10 +207,10 @@
 <span class="sep">·</span>
 <span>Modulo <b>3.1</b> / 5</span>
 <span class="sep">·</span>
-<span data-inema-section-counter="">Secao 1 de 4</span>
+<span data-arckhe-section-counter="">Secao 1 de 4</span>
 <span class="sep">·</span>
-<button data-inema-journey-open="" type="button">
-        Minha jornada <span class="inema-journey-badge" data-count="0" data-inema-journey-badge="">0</span>
+<button data-arckhe-journey-open="" type="button">
+        Minha jornada <span class="arckhe-journey-badge" data-count="0" data-arckhe-journey-badge="">0</span>
 </button>
 </nav>
 </header>
@@ -210,7 +241,7 @@
 </ul>
 </section>
 <!-- SUMARIO -->
-<nav aria-label="Sumario do modulo" class="toc" data-inema-toc="">
+<nav aria-label="Sumario do modulo" class="toc" data-arckhe-toc="">
 <p class="toc-head">Sumario — quatro movimentos</p>
 <ol>
 <li class="current"><span class="dot-now"></span><span class="n">1</span>
@@ -221,26 +252,26 @@
 </ol>
 </nav>
 <!-- ============================= SECAO 1 ============================= -->
-<section data-inema-module="3-1" data-inema-topic="modulo-3-1#topico-1" data-inema-track="3" id="topico-1">
+<section data-arckhe-module="3-1" data-arckhe-topic="modulo-3-1#topico-1" data-arckhe-track="3" id="topico-1">
 <div class="section-mark">
 <span class="where">Secao 1 de 4</span><span>·</span><span>O sistema</span>
 </div>
 <h2 class="head"><span class="num">1.</span>A qualidade e um sistema, nao um modelo</h2>
 <div class="prose">
-<p class="lede dropcap" data-inema-block="m3-1-t1-p1">Existe uma crenca comum de que basta um modelo
+<p class="lede dropcap" data-arckhe-block="m3-1-t1-p1">Existe uma crenca comum de que basta um modelo
               melhor para o video ficar cinematografico. Nao e assim. A qualidade de um video gerado por IA
               <em>nao</em> e definida pelo modelo sozinho — ela e definida por <span class="sidenote-ref">1</span>tres
               coisas sob o seu controle: o quanto voce guia <strong>onde o espectador olha</strong> dentro de um
               unico quadro, o quao claramente sua <strong>composicao cria significado</strong> emocional, e o quao
               naturalmente um plano <strong>se conecta</strong> ao seguinte na montagem. A IA nao e o que torna o
               filme cinematografico por si so. E o sistema de producao que voce, como criador, aprende a dirigir.</p>
-<p data-inema-block="m3-1-t1-p2">Isso reorganiza a forma de trabalhar. Em vez de pular de ferramenta em
+<p data-arckhe-block="m3-1-t1-p2">Isso reorganiza a forma de trabalhar. Em vez de pular de ferramenta em
               ferramenta torcendo para uma delas “acertar”, voce monta um fluxo onde cada fase tem um
               proposito e cada decisao pode ser justificada. O quadro dirige a atencao; a composicao cria
               significado; a edicao constroi o ritmo; a IA <em>apoia</em> o processo. A frase que fecha o modulo na
               fonte e direta: <strong>a IA nao deixa seu video cinematografico — voce deixa.</strong></p>
 <h3 class="sub">As perguntas que governam cada quadro</h3>
-<p data-inema-block="m3-1-t1-p3">Dois controles aparecem antes de qualquer outro. O primeiro e a
+<p data-arckhe-block="m3-1-t1-p3">Dois controles aparecem antes de qualquer outro. O primeiro e a
               <em>ancora de atencao</em>: todo quadro forte comunica sua prioridade no mesmo instante — o
               espectador nao deve <em>procurar</em> o assunto, deve entende-lo de imediato. O segundo e o
               <em>espaco negativo</em>: espaco vazio nao e erro, e estrutura emocional. Mais espaco sugere
@@ -293,13 +324,13 @@
 </div>
 </section>
 <!-- ============================= SECAO 2 ============================= -->
-<section data-inema-module="3-1" data-inema-topic="modulo-3-1#topico-2" data-inema-track="3" id="topico-2">
+<section data-arckhe-module="3-1" data-arckhe-topic="modulo-3-1#topico-2" data-arckhe-track="3" id="topico-2">
 <div class="section-mark">
 <span class="where">Secao 2 de 4</span><span>·</span><span>O mapa</span>
 </div>
 <h2 class="head"><span class="num">2.</span>O mapa: quatro fases do pipeline</h2>
 <div class="prose">
-<p class="lede" data-inema-block="m3-1-t2-p1">Um filme de IA atravessa quatro fases, na ordem, e cada
+<p class="lede" data-arckhe-block="m3-1-t2-p1">Um filme de IA atravessa quatro fases, na ordem, e cada
               uma tem uma pergunta propria. <strong>Imagem:</strong> qual e o quadro? — aqui se constroi a
               composicao, o personagem, o ambiente (Freepik, Midjourney). <strong>Movimento:</strong> como o quadro
               ganha vida? — aqui a fisica e o ritmo entram (Seedance, Kling). <strong>Refino:</strong> como
@@ -307,14 +338,14 @@
               <strong>Montagem:</strong> como os planos viram uma cena? — a edicao que costura tudo. Pular uma
               fase, ou trata-las fora de ordem, e a origem da maioria dos resultados que “quase”
               funcionam.</p>
-<p data-inema-block="m3-1-t2-p2">A ordem nao e arbitraria: cada fase <em>entrega material</em> para a
+<p data-arckhe-block="m3-1-t2-p2">A ordem nao e arbitraria: cada fase <em>entrega material</em> para a
               seguinte. Sem uma imagem com composicao resolvida, nao ha o que animar com intencao — o
               movimento so amplia o que ja estava no quadro. Sem um movimento bem definido, o refino tenta consertar
               o que deveria ter nascido certo. E sem planos coerentes, a montagem nao tem como criar fluxo. Por isso
               esta trilha segue exatamente essa espinha: o Modulo 3.2 cobre a <em>imagem</em>, o 3.3 o
               <em>movimento</em>, o 3.4 a <em>camera</em>, o 3.5 o <em>refino</em>.</p>
 <h3 class="sub">O que cada fase preserva da anterior</h3>
-<p data-inema-block="m3-1-t2-p3">Pense no pipeline como uma esteira de decisoes que nao se perdem. A
+<p data-arckhe-block="m3-1-t2-p3">Pense no pipeline como uma esteira de decisoes que nao se perdem. A
               <em>emocao</em> escolhida na fase de imagem precisa sobreviver ao movimento; o <em>personagem</em>
               definido precisa permanecer o mesmo entre planos; a <em>paleta</em> precisa ser consistente do
               primeiro ao ultimo clipe. Continuidade nao e um detalhe da montagem — e uma obrigacao de cada
@@ -351,7 +382,7 @@
 </svg>
 </figure>
 <div class="prose">
-<p data-inema-block="m3-1-t2-p4">Repare que a fase de <em>imagem</em> e a base larga: e onde a maior
+<p data-arckhe-block="m3-1-t2-p4">Repare que a fase de <em>imagem</em> e a base larga: e onde a maior
               parte das decisoes de direcao acontece, quando ainda e barato mudar. Quanto mais voce resolve cedo
               — composicao, ponto focal, escala, paleta — menos voce precisa pedir as fases seguintes
               para corrigir. O criador iniciante gasta tempo no refino tentando salvar uma imagem mal composta; o
@@ -359,20 +390,20 @@
 </div>
 </section>
 <!-- ============================= SECAO 3 ============================= -->
-<section data-inema-module="3-1" data-inema-topic="modulo-3-1#topico-3" data-inema-track="3" id="topico-3">
+<section data-arckhe-module="3-1" data-arckhe-topic="modulo-3-1#topico-3" data-arckhe-track="3" id="topico-3">
 <div class="section-mark">
 <span class="where">Secao 3 de 4</span><span>·</span><span>O prompt</span>
 </div>
 <h2 class="head"><span class="num">3.</span>A ordem do prompt cinematografico</h2>
 <div class="prose">
-<p class="lede" data-inema-block="m3-1-t3-p1">O prompt e a sua ferramenta de controle — e a
+<p class="lede" data-arckhe-block="m3-1-t3-p1">O prompt e a sua ferramenta de controle — e a
               confiabilidade cinematografica segue, quase sempre, uma <em>ordem</em>. Primeiro o que estrutura a
               cena, depois o que a tempera. A sequencia recomendada e: <strong>tipo de plano → acao →
               sujeito → ambiente → composicao → luz → cor → movimento de camera →
               estilo → notas de controle.</strong> Comecar pela atmosfera (“cinematografico,
               dramatico”) e deixar o sujeito para o fim e o erro classico: o gerador decora antes de saber o
               que esta mostrando.</p>
-<p data-inema-block="m3-1-t3-p2">Palavras-chave cinematograficas ajudam — mas so quando coladas a
+<p data-arckhe-block="m3-1-t3-p2">Palavras-chave cinematograficas ajudam — mas so quando coladas a
               uma <em>ideia visual clara</em>. Termos como <em>film grain</em>, <em>rim light</em>,
               <em>silhouette</em>, <em>dramatic contrast</em>, <em>atmospheric haze</em>, <em>restrained
               palette</em>, <em>top light</em> ou <em>anamorphic feel</em> sao uteis quando <strong>servem a
@@ -381,7 +412,7 @@
 </div>
 <!-- prompt pronto: a ordem do prompt -->
 <div class="prose">
-<p data-inema-block="m3-1-t3-p3">Este e o esqueleto de prompt na ordem correta, pronto para preencher
+<p data-arckhe-block="m3-1-t3-p3">Este e o esqueleto de prompt na ordem correta, pronto para preencher
               em qualquer gerador de imagem ou video do pipeline:</p>
 <div class="codeblock"><span class="c"># Esqueleto de prompt cinematografico — preencha na ordem</span>
 <span class="c"># (vale para Freepik / Midjourney na imagem; Seedance / Kling / Luma no video)</span>
@@ -435,18 +466,18 @@
 </details>
 </section>
 <!-- ============================= SECAO 4 ============================= -->
-<section data-inema-module="3-1" data-inema-topic="modulo-3-1#topico-4" data-inema-track="3" id="topico-4">
+<section data-arckhe-module="3-1" data-arckhe-topic="modulo-3-1#topico-4" data-arckhe-track="3" id="topico-4">
 <div class="section-mark">
 <span class="where">Secao 4 de 4</span><span>·</span><span>As ferramentas</span>
 </div>
 <h2 class="head"><span class="num">4.</span>Qual ferramenta para qual trabalho</h2>
 <div class="prose">
-<p class="lede" data-inema-block="m3-1-t4-p1">Com a composicao, o prompt e a edicao claros, sobra a
+<p class="lede" data-arckhe-block="m3-1-t4-p1">Com a composicao, o prompt e a edicao claros, sobra a
               pergunta pratica: <em>qual ferramenta e melhor para qual tarefa?</em> Nenhuma faz tudo bem — e
               tentar usar uma so para todas as fases e o que mais desperdica tempo. A escolha certa parte da
               <strong>fase do pipeline</strong>, nao da marca da moda.</p>
 <h3 class="sub">Freepik — a central de criacao</h3>
-<p data-inema-block="m3-1-t4-p2">O <em>Freepik</em> funciona melhor como um <strong>espaco central de
+<p data-arckhe-block="m3-1-t4-p2">O <em>Freepik</em> funciona melhor como um <strong>espaco central de
               criacao</strong>, nao como um modelo unico. Ele agrega varios geradores de terceiros num so ambiente
               — incluindo Kling, Seedance e Runway — alem dos modelos proprios. Na pratica, e util para
               comparar modelos de geracoes diferentes sem reconstruir o fluxo, gerar e colecionar referencias e arte
@@ -454,7 +485,7 @@
               edicao. Pense nele como o <em>banco de trabalho</em> onde voce troca de modelo conforme o
               plano.<span class="sidenote-ref">4</span></p>
 <h3 class="sub">Seedance, Kling, Luma, Runway — cada uma com uma forca</h3>
-<p data-inema-block="m3-1-t4-p3">As outras quatro dividem o trabalho por especialidade. O
+<p data-arckhe-block="m3-1-t4-p3">As outras quatro dividem o trabalho por especialidade. O
               <strong>Seedance</strong> brilha em <em>continuidade</em>: forte consistencia de personagem e narrativa
               de varios planos — ideal quando a cena tem sequencia. O <strong>Kling</strong> e eficaz em cenas
               de <em>dialogo</em>: mantem a identidade do personagem e sincroniza audio e video. A <strong>Luma</strong>
@@ -465,7 +496,7 @@
 </div>
 <!-- prompt pronto: roteador de ferramenta -->
 <div class="prose">
-<p data-inema-block="m3-1-t4-p4">Use este cartao de decisao como referencia rapida ao montar um
+<p data-arckhe-block="m3-1-t4-p4">Use este cartao de decisao como referencia rapida ao montar um
               projeto — ele mapeia a necessidade a ferramenta:</p>
 <div class="codeblock"><span class="c"># Roteador de ferramenta — escolha pela necessidade, nao pela marca</span>
 <span class="k">Need: central workspace, compare models, assets</span> → Freepik
@@ -510,7 +541,7 @@
 </svg>
 </figure>
 <div class="prose">
-<p data-inema-block="m3-1-t4-p5">Antes de fechar qualquer video, vale passar pela checagem da fonte:
+<p data-arckhe-block="m3-1-t4-p5">Antes de fechar qualquer video, vale passar pela checagem da fonte:
               o assunto principal fica claro em um segundo? a composicao e intencional? o espaco foi usado
               corretamente? a paleta e consistente? o movimento parece natural? os planos se conectam suavemente?
               a ferramenta certa foi usada em cada tarefa? Guarde o modulo em uma frase: <em>a qualidade
@@ -551,28 +582,28 @@
 <section aria-label="Minha jornada — progresso consolidado" class="journey">
 <div class="journey-top">
 <h2><span class="ico">❧</span> Minha jornada</h2>
-<button class="journey-cta" data-inema-journey-open="" type="button">Abrir caderno →</button>
+<button class="journey-cta" data-arckhe-journey-open="" type="button">Abrir caderno →</button>
 </div>
 <div class="journey-body">
 <div class="jstat">
 <div class="k">Neste modulo</div>
-<div class="v" data-inema-meter="modulo:3-1">
-<span data-inema-meter-frac=""><strong>0</strong> de 4</span> <span class="nm">secoes lidas</span>
-<div class="progress-line"><span class="progress-line__fill" data-inema-meter-fill=""></span></div>
+<div class="v" data-arckhe-meter="modulo:3-1">
+<span data-arckhe-meter-frac=""><strong>0</strong> de 4</span> <span class="nm">secoes lidas</span>
+<div class="progress-line"><span class="progress-line__fill" data-arckhe-meter-fill=""></span></div>
 </div>
 </div>
 <div class="jstat">
 <div class="k">Na trilha 3</div>
-<div class="v" data-inema-meter="trilha:3">
-<span data-inema-meter-frac=""><strong>0</strong> de 24</span> <span class="nm">topicos</span>
-<div class="progress-line"><span class="progress-line__fill" data-inema-meter-fill=""></span></div>
+<div class="v" data-arckhe-meter="trilha:3">
+<span data-arckhe-meter-frac=""><strong>0</strong> de 24</span> <span class="nm">topicos</span>
+<div class="progress-line"><span class="progress-line__fill" data-arckhe-meter-fill=""></span></div>
 </div>
 </div>
 <div class="jstat">
 <div class="k">No curso</div>
-<div class="v" data-inema-meter="curso">
-<span data-inema-meter-frac=""><strong>0</strong> de 138</span> <span class="nm">percorrido</span>
-<div class="progress-line"><span class="progress-line__fill" data-inema-meter-fill=""></span></div>
+<div class="v" data-arckhe-meter="curso">
+<span data-arckhe-meter-frac=""><strong>0</strong> de 138</span> <span class="nm">percorrido</span>
+<div class="progress-line"><span class="progress-line__fill" data-arckhe-meter-fill=""></span></div>
 </div>
 </div>
 </div>
@@ -589,7 +620,7 @@
 <!-- ============================= TRILHO DE MARGEM ============================= -->
 <aside aria-label="Margem: notas de autor, definicoes e seu painel de aprendizado" class="margin-rail">
 <!-- ---- SECAO 1 ---- -->
-<aside data-inema-rail="modulo-3-1#topico-1"></aside>
+<aside data-arckhe-rail="modulo-3-1#topico-1"></aside>
 <aside class="sidenote" data-kind="definicao">
 <div class="tag">Definicao</div>
 <b>Ancora de atencao.</b> O ponto que o quadro comunica de imediato como prioridade. O espectador nao
@@ -606,7 +637,7 @@
           deixa seu video cinematografico — voce deixa</i>.
         </aside>
 <!-- ---- SECAO 2 ---- -->
-<aside data-inema-rail="modulo-3-1#topico-2"></aside>
+<aside data-arckhe-rail="modulo-3-1#topico-2"></aside>
 <aside class="sidenote" data-kind="definicao">
 <div class="tag">Definicao</div>
 <b>Fase do pipeline.</b> Um estagio com pergunta propria — imagem, movimento, refino, montagem.
@@ -618,7 +649,7 @@
           serve para o que ele faz bem — nao para salvar quadro mal composto.
         </aside>
 <!-- ---- SECAO 3 ---- -->
-<aside data-inema-rail="modulo-3-1#topico-3"></aside>
+<aside data-arckhe-rail="modulo-3-1#topico-3"></aside>
 <aside class="sidenote" data-kind="definicao">
 <div class="tag">Definicao</div>
 <b>Ordem do prompt.</b> Tipo de plano → acao → sujeito → ambiente → composicao →
@@ -630,7 +661,7 @@
           nao convence, foi um deles que cedeu — conserte o pilar, nao acrescente adjetivo.
         </aside>
 <!-- ---- SECAO 4 ---- -->
-<aside data-inema-rail="modulo-3-1#topico-4"></aside>
+<aside data-arckhe-rail="modulo-3-1#topico-4"></aside>
 <aside class="sidenote" data-kind="definicao">
 <div class="tag">Definicao</div>
 <b>Freepik como banco de trabalho.</b> Nao um modelo unico, mas um espaco que agrega Kling, Seedance,
@@ -646,7 +677,7 @@
 </main>
 <!-- COLOFAO -->
 <footer class="colophon">
-<span>ARCKHÉ · Caderno do aluno</span>
+<span>Arckhé · Caderno do aluno</span>
 <span class="pg">Modulo 3.1 — folio ix</span>
 <span>Composto em Spectral &amp; Source Serif 4</span>
 </footer>
@@ -656,8 +687,8 @@
        =================================================================== -->
 <script src="../../assets/learn.js"></script>
 <script>
-    if (window.INEMA && typeof window.INEMA.init === 'function') {
-      window.INEMA.init();
+    if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') {
+      window.ARCKHÉ.init();
     }
   </script>
 </body>
