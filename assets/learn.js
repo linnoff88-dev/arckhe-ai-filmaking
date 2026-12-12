@@ -33,11 +33,11 @@
  *   - Jornada:  [data-arckhe-journey-open] / [data-arckhe-journey-badge]
  *
  * Chaves localStorage:
- *   arckhé.<courseId>.read   { "modulo-1-1#topico-3": true, ... }
- *   arckhé.<courseId>.doubts { "modulo-1-1#topico-3": { ts, resolved, note }, ... }
- *   arckhé.<courseId>.notes  { "<blockId>": [ {id,ts,color,quote,note,anchor,tags,orphan}, ... ], ... }
- *   arckhé.<courseId>.checks { "modulo-1-1#q1": { choice, correct, ts }, ... }
- *   arckhé.<courseId>.meta   { lastTopicAnchor, lastModuleHref, lastScroll, lastVisitedTs, completedAt? }
+ *   ARCKHÉ.<courseId>.read   { "modulo-1-1#topico-3": true, ... }
+ *   ARCKHÉ.<courseId>.doubts { "modulo-1-1#topico-3": { ts, resolved, note }, ... }
+ *   ARCKHÉ.<courseId>.notes  { "<blockId>": [ {id,ts,color,quote,note,anchor,tags,orphan}, ... ], ... }
+ *   ARCKHÉ.<courseId>.checks { "modulo-1-1#q1": { choice, correct, ts }, ... }
+ *   ARCKHÉ.<courseId>.meta   { lastTopicAnchor, lastModuleHref, lastScroll, lastVisitedTs, completedAt? }
  *   arckhe.prefs (GLOBAL)    { schemaVersion, theme, font, fontScale, lineWidth, leading, reducedMotionOverride? }
  */
 (function (window, document) {
@@ -154,7 +154,7 @@
     try {
       var ls = window.localStorage;
       if (!ls) return false;
-      var k = '__arckhé_probe__';
+      var k = '__ARCKHÉ_probe__';
       ls.setItem(k, '1');
       var ok = ls.getItem(k) === '1';
       ls.removeItem(k);
@@ -295,10 +295,10 @@
     try {
       var ev;
       try {
-        ev = new CustomEvent('arckhé:' + name, { detail: detail || {}, bubbles: true });
+        ev = new CustomEvent('ARCKHÉ:' + name, { detail: detail || {}, bubbles: true });
       } catch (e) {
         ev = document.createEvent('CustomEvent');
-        ev.initCustomEvent('arckhé:' + name, true, false, detail || {});
+        ev.initCustomEvent('ARCKHÉ:' + name, true, false, detail || {});
       }
       (document || window).dispatchEvent(ev);
     } catch (e) { warn('[ARCKHÉ] emit falhou:', name, e); }
@@ -333,7 +333,7 @@
   }
 
   function key(name) {
-    return 'arckhé.' + S.courseId + '.' + name;
+    return 'ARCKHÉ.' + S.courseId + '.' + name;
   }
 
   function getRead() { return storageGet(key('read'), {}) || {}; }
